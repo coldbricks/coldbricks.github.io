@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finally VR Video Player Field Manual — Quest, Galaxy XR, NAS/SMB, DLNA, Music &amp; Photos</title>
-<meta name="description" content="Field manual for Finally VR Video Player 1.0.45 on Meta Quest and Samsung Galaxy XR: local files, NAS/SMB, Jellyfin &amp; Emby, zero-config DLNA folder playback &amp; multi-select playlists, VR180/360, music + club lights, ChloeVibes, 2D-to-3D AI, and stereo photos.">
+<meta name="description" content="Field manual for Finally VR Video Player 1.0.46 on Meta Quest and Samsung Galaxy XR: local files, NAS/SMB, Jellyfin &amp; Emby, DLNA folder playback, shared seek reservoirs, frame-exact A-B/C-D loops, VR180/360, music + club lights, ChloeVibes, and 3D photos.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://finallyvr.com/finally/manual/">
 <style>
@@ -667,7 +667,7 @@
     <span class="eyebrow">Field Manual</span>
     <h1>FINALLY</h1>
     <p class="tag"><b>offline · local · yours</b> — the VR video player that respects your library, your network, and your controls.</p>
-    <p class="hero-meta">covers v1.0.45 · quest code 137 · galaxy code 10137 · november 24, 2026</p>
+    <p class="hero-meta">covers v1.0.46 · quest code 138 · galaxy code 10138 · december 1, 2026</p>
     <div class="hero-actions">
       <a class="support-top-cta" href="#support">SUPPORT FINALLY</a>
       <a class="store-cta" href="https://www.meta.com/experiences/finally-vr-video-player/1150511758154268/">Meta Quest Store →</a>
@@ -723,13 +723,13 @@
   <p class="kicker">01 · basics</p>
   <h2>Start here</h2>
   <p class="lede">Point the laser. Pull the trigger. That's most of Finally.</p>
-  <div class="note warn"><p><strong>Read the installed version in the Lobby.</strong> This manual covers <strong>Finally 1.0.45 &mdash; Quest code 137 / Galaxy XR code 10137</strong>. Store rollouts can reach devices at different times; the version shown inside your headset Lobby remains the authority.</p></div>
+  <div class="note warn"><p><strong>Read the installed version in the Lobby.</strong> This manual covers <strong>Finally 1.0.46 &mdash; Quest code 138 / Galaxy XR code 10138</strong>. Store rollouts can reach devices at different times; the version shown inside your headset Lobby remains the authority.</p></div>
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">Reference identity</th><th scope="col">How this manual applies</th></tr></thead>
     <tbody>
-      <tr><td>Quest · 1.0.45 · code 137</td><td>DLNA, WebDAV &amp; Stash shared-folder <code>PLAY ALL</code>, <code>Shuffle folder</code>, and continuous Next/Previous queues across paginated folders, cross-page <code>SELECT</code> + <code>ALL</code> multi-select into Saved Playlists, 2D/VR playlist parity, non-SMB folder shuffle/navigation, plus 1.0.44 Jellyfin &amp; Emby Direct Play and 1.0.43 instant SMB &amp; USB-C SSD seeking, zero-config DLNA Direct Play, remote photo thumbnails, <code>PHOTO STICK</code> modes, Music/Lights/Vibes, 2D → 3D studio, and zero location permissions.</td></tr>
-      <tr><td>Galaxy XR · 1.0.45 · code 10137</td><td>Shared Android XR core built from the same codebase (<code>10000 + 137</code>) with all 7 in-app UI locales preserved in the Google Play AAB.</td></tr>
-      <tr><td>Older builds</td><td>Use the controls present in your installed build. Version badges (<span class="ver">1.0.38</span> – <span class="ver">1.0.45</span>) mark newer additions, and historical measurements in <a href="#specs">Engineering Receipts</a> remain tied to the exact build tested.</td></tr>
+      <tr><td>Quest · 1.0.46 · code 138</td><td>SeekMap-aware sparse-GOP scrubbing, locked VR transport slider drags, frame-exact A–B &amp; C–D cascade loops across 0.25&times;–3&times; speed (including EOF wraps), shared progressive seek reservoirs + 32 MiB disk back-window across SMB, WebDAV, DLNA, Jellyfin/Emby, Plex, Stash &amp; FTP, unit-speed playback start thresholds, plus 1.0.45 shared-folder <code>PLAY ALL</code> / multi-select playlists, 1.0.44 Jellyfin &amp; Emby Direct Play, and 1.0.43 zero-config DLNA, remote photo thumbnails, <code>PHOTO STICK</code> modes, Music/Lights/Vibes, 2D → 3D studio, and zero location permissions.</td></tr>
+      <tr><td>Galaxy XR · 1.0.46 · code 10138</td><td>Shared Android XR core built from the same codebase (<code>10000 + 138</code>) with all 7 in-app UI locales preserved in the Google Play AAB.</td></tr>
+      <tr><td>Older builds</td><td>Use the controls present in your installed build. Version badges (<span class="ver">1.0.38</span> – <span class="ver">1.0.46</span>) mark newer additions, and historical measurements in <a href="#specs">Engineering Receipts</a> remain tied to the exact build tested.</td></tr>
     </tbody>
   </table></div>
   <div class="note"><p><strong>Startup film.</strong> Introduced in 1.0.1 and retained in 1.0.8, the mastered 1920&times;1080 startup intro uses a cleaned black field, restrained aviation layer, and final audio hold. The 244-frame / 24-fps film remains <strong>ON</strong> by default on cold start; <span class="chip">HIDE</span> is an explicit Global Settings choice after the first watch.</p></div>
@@ -761,11 +761,14 @@
 
 <section id="new">
   <p class="kicker">01A · what's new</p>
-  <h2>What's new through 1.0.45</h2>
-  <p class="lede">DLNA, WebDAV &amp; Stash shared-folder playback and multi-select playlists, Jellyfin &amp; Emby Direct Play, instant NAS &amp; SSD skips, zero-config DLNA for Windows 11 &amp; Universal Media Server, SMB photo thumbnails, 3D photo stick modes, a built-in music player with Club Lights &amp; ChloeVibes, and on-device AI tools.</p>
+  <h2>What's new through 1.0.46</h2>
+  <p class="lede">Smooth sparse-GOP scrubbing and locked VR sliders, frame-exact A–B / C–D loops at any speed, shared seek reservoirs across all seven network sources, DLNA/WebDAV/Stash shared-folder playback and multi-select playlists, Jellyfin &amp; Emby Direct Play, zero-config DLNA for Windows 11 &amp; Universal Media Server, SMB photo thumbnails, 3D photo stick modes, a built-in music player with Club Lights &amp; ChloeVibes, and on-device AI tools.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Since</th></tr></thead>
     <tbody>
+      <tr><td><a href="#loops">Smooth sparse-GOP scrubbing &amp; locked VR sliders</a></td><td>SeekMap keyframe dedup · captured Scrub / Speed / Volume / Vibe drags · unified cockpit &amp; quick-strip seek</td><td><span class="ver">1.0.46</span></td></tr>
+      <tr><td><a href="#loops">Frame-exact A–B &amp; C–D loops at any speed</a></td><td>Exact <span class="chip">A</span>/<span class="chip">C</span> landings even in FAST seek · 0.25&times;–3&times; lead scaling · seamless <span class="chip">C–D</span> handoff &amp; EOF wrap</td><td><span class="ver">1.0.46</span></td></tr>
+      <tr><td><a href="#loops">Shared seek reservoirs across all 7 network sources</a></td><td>Warm byte reservoirs + 32 MiB disk back-window on SMB, WebDAV, DLNA, Jellyfin/Emby, Plex, Stash &amp; FTP · unit-speed start</td><td><span class="ver">1.0.46</span></td></tr>
       <tr><td><a href="#sources">DLNA, WebDAV &amp; Stash folder playback + Next/Prev</a></td><td><span class="chip">PLAY ALL</span> · <span class="chip">MORE</span> → Shuffle folder · automatic paginated sibling queues</td><td><span class="ver">1.0.45</span></td></tr>
       <tr><td><a href="#club">Cross-page multi-select, SELECT ALL &amp; 2D/VR playlists</a></td><td><span class="chip">SELECT</span> + <span class="chip">ALL</span> in remote browsers &amp; Vault · 2D <span class="chip">Playlists</span> manager</td><td><span class="ver">1.0.45</span></td></tr>
       <tr><td><a href="#sources">Jellyfin &amp; Emby Direct Play</a></td><td><span class="chip">SOURCES</span> → Jellyfin / Emby · Direct Play range streaming + projection tags</td><td><span class="ver">1.0.44</span></td></tr>
@@ -1724,10 +1727,10 @@
     <li><strong>Carried values persist normally.</strong> Values carried onto a title save into its per-title settings exactly like live adjustments do, so the next direct open of that title remembers them.</li>
   </ul>
   <h3>A–B loops, and then some</h3>
-  <p>Set <span class="chip">A</span>, then <span class="chip">B</span> — hard loop. Add <span class="chip">C</span> and <span class="chip">D</span> — <strong>cascade</strong>: A→B jumps to C, C→D jumps back to A, forever. Marks are remembered per title (content hash, then path, then library identity), survive title changes and a Lobby visit, and <span class="chip">Clear</span> forgets only the current title. A Watch Together follower cannot set or trigger local loop marks.</p>
+  <p>Set <span class="chip">A</span>, then <span class="chip">B</span> — hard loop. Add <span class="chip">C</span> and <span class="chip">D</span> — <strong>cascade</strong>: A→B jumps to C, C→D jumps back to A, forever. Since <strong>1.0.46</strong>, loop wraps always land <strong>frame-exact</strong> on <span class="chip">A</span> and <span class="chip">C</span> even when <em>Seek landing</em> is FAST (never snapping seconds early to a prior keyframe), wrap timing scales across 0.25&times;–3&times; speed, contiguous or overlapping C–D pairs hand off cleanly without extra decoder flushes, and setting <span class="chip">B</span> or <span class="chip">D</span> at the very end of a clip wraps without advancing the folder/playlist or clearing resume checkpoints. Marks are remembered per title (content hash, then path, then library identity), survive title changes and a Lobby visit, and <span class="chip">Clear</span> forgets only the current title. A Watch Together follower cannot set or trigger local loop marks.</p>
   <p>Loop chips are a PRO tool — they live on the PRO cockpit and the PRO quick strip. If you don't see them, tap <span class="chip">PRO</span> in the tab row (see <a href="#cockpit">The Cockpit</a>).</p>
-  <h3>Seeking &amp; chapters (1.0.43 upgrade)</h3>
-  <p>Seeks land <strong>FAST</strong> by default: on the nearest keyframe, so the picture is there the instant you let go — an exact seek into a long 8K GOP silently decodes seconds of video before showing you anything. In <strong>1.0.43</strong>, SMB playback keeps its warm 64–512 MiB byte reservoir alive across seeks and Matroska <code>Cues</code> tail probes instead of re-seeding from scratch, user seeks resume after just <strong>0.5 s</strong> of buffered media (0.15 s on local/USB-C SSDs) while preserving the full 10 s cold-open cushion, Matroska <code>Cues</code> strip mid-GOP subtitle entries so FAST seeks never stall on 8K HEVC pre-roll, and USB-C FAT32/exFAT drives stream through a direct 512 KiB buffered reader. Need frame-perfect landings? Flip the lobby setting: <span class="chip">CFG</span> → <em>Seek landing</em> → EXACT.</p>
+  <h3>Seeking &amp; chapters (1.0.43 – 1.0.46 upgrade)</h3>
+  <p>Seeks land <strong>FAST</strong> by default: on the nearest keyframe, so the picture is there the instant you let go — an exact seek into a long 8K GOP silently decodes seconds of video before showing you anything. In <strong>1.0.43 – 1.0.46</strong>, continuous laser scrubbing across sparse-GOP encodes (4–10 s keyframe intervals) deduplicates redundant seeks to the same sync frame instead of flushing the decoder every tick, captured slider drags (<code>Scrub</code>, <code>Speed</code>, <code>Volume</code>, <code>Vibe</code>) stay locked even if your laser drifts off the bar, and warm progressive byte reservoirs stay alive across seeks, A–B wraps, and Matroska <code>Cues</code> / MP4 <code>moov</code> tail probes on <strong>all seven network protocols</strong> (SMB, WebDAV, FTP, DLNA, Plex, Stash, and Jellyfin/Emby) — retaining short clips whole in cache and keeping up to 32 MiB on disk behind the playhead on multi-GiB streams for instant backward scrubs. User seeks resume after just <strong>0.5 s</strong> of real 1&times; media duration (0.15 s on local/USB-C SSDs, avoiding high-speed start stalls at 2&times;–3&times;), Matroska <code>Cues</code> strip mid-GOP subtitle entries so FAST seeks never stall on 8K HEVC pre-roll, and USB-C FAT32/exFAT drives stream through a direct 512 KiB buffered reader. Need frame-perfect scrub landings? Flip the lobby setting: <span class="chip">CFG</span> → <em>Seek landing</em> → EXACT.</p>
   <p>Pausing inside an A–B loop also holds your exact paused position across resume (1.0.42–1.0.43), and brief catch-up buffers after a jump get several seconds of grace before the REBUFFERING strip appears.</p>
   <h3>Speed</h3>
   <p>0.25× to 3×, pitch-corrected, from the PLAY page or the quick strip.</p>
@@ -1742,7 +1745,7 @@
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">Capability</th><th scope="col">Meta Quest</th><th scope="col">Samsung Galaxy XR</th></tr></thead>
     <tbody>
-      <tr><td>Current manual identity</td><td><code>1.0.45</code>, version code 137</td><td><code>1.0.45</code>, version code 10137</td></tr>
+      <tr><td>Current manual identity</td><td><code>1.0.46</code>, version code 138</td><td><code>1.0.46</code>, version code 10138</td></tr>
       <tr><td>Distribution</td><td>Meta Horizon Store is the public path; store rollout can lag this page, so the in-headset version remains the authority</td><td>Google Play is the Galaxy XR path; store rollout can lag this page, so the in-headset version remains the authority</td></tr>
       <tr><td>Launch</td><td>Straight into the Lobby (when your vault has titles)</td><td>Library first — tap <span class="chip">ENTER THE LOBBY</span></td></tr>
       <tr><td>Passthrough</td><td>Meta passthrough layer</td><td>System blend-through — same controls, same keying</td></tr>
@@ -1936,7 +1939,7 @@
   <h2>Testing &amp; technical specifications</h2>
   <p class="lede">Optional measured receipts, real parameters, and explicit limits—the sheet packed with a serious lens or microphone. For ordinary help, jump to <a href="#fixit">Fix it</a> or <a href="#diagnostics">Bug reports</a>.</p>
   <div class="note"><p><strong>Evidence language.</strong> <em>Device</em> means the named physical headset executed the path. <em>Device + observer</em> adds a human inspection of that exact run. <em>Host</em> means deterministic workstation/JVM/native coverage. One fixture proves that fixture and path; it does not silently become universal codec, NAS, disc, thermal, or comfort support.</p></div>
-  <div class="note warn"><p><strong>Check your installed version.</strong> Current manual reference is <strong>1.0.45 (Quest c137 / Galaxy XR c10137)</strong>; stores may roll out versions at different times. Historical measurements below name the exact build and headset tested and are not relabeled as blanket guarantees.</p></div>
+  <div class="note warn"><p><strong>Check your installed version.</strong> Current manual reference is <strong>1.0.46 (Quest c138 / Galaxy XR c10138)</strong>; stores may roll out versions at different times. Historical measurements below name the exact build and headset tested and are not relabeled as blanket guarantees.</p></div>
   <div class="note"><p><strong>Measurement-card notation.</strong> The benchmark cards identify the test article, operating condition, measured characteristic, and reference gate. Solid traces are recorded samples or run points; dashed lines are reference gates or limits. A line joining discrete points preserves test order only—it is not an interpolated performance claim. Workstation capacity is test-cell context; headset plots remain headset measurements.</p></div>
 
   <h3>Recorded lab</h3>
