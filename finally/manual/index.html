@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finally VR Video Player Field Manual — Quest, Galaxy XR, NAS/SMB, DLNA, Music &amp; Photos</title>
-<meta name="description" content="Field manual for Finally VR Video Player 1.0.48 on Meta Quest and Samsung Galaxy XR: local files, NAS/SMB, Jellyfin &amp; Emby, DLNA folder playback, shared seek reservoirs, frame-exact A-B/C-D loops, VR180/360, music + club lights, ChloeVibes, and 3D photos.">
+<meta name="description" content="Field manual for Finally VR Video Player 1.0.49 on Meta Quest and Samsung Galaxy XR: local files, NAS/SMB, Jellyfin &amp; Emby, DLNA folder playback, shared seek reservoirs, frame-exact A-B/C-D loops, VR180/360, music + club lights, ChloeVibes, and 3D photos.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://finallyvr.com/finally/manual/">
 <style>
@@ -216,7 +216,7 @@
     text-shadow: 0 0 1px #FFFFFF, 0 0 5px rgba(200,16,46,0.72), 0 0 17px rgba(200,16,46,0.42);
   }
   section { margin-bottom: 4.2rem; scroll-margin-top: 4.5rem; }
-  section h3[id], section p[id] { scroll-margin-top: 4.5rem; }
+  section h3[id], section p[id], section li[id] { scroll-margin-top: 4.5rem; }
   h2 {
     font-size: 1.55rem; font-weight: 650; color: var(--pink-soft); margin: 0 0 0.4rem;
     letter-spacing: 0.05em; text-wrap: balance;
@@ -668,7 +668,7 @@
     <span class="eyebrow">Field Manual</span>
     <h1>FINALLY</h1>
     <p class="tag"><b>offline · local · yours</b> — the VR video player that respects your library, your network, and your controls.</p>
-    <p class="hero-meta">covers v1.0.48 · quest code 140 · galaxy code 10140 · updated december 17, 2026</p>
+    <p class="hero-meta">covers v1.0.49 · quest code 141 · galaxy code 10141 · updated december 17, 2026</p>
     <div class="hero-actions">
       <a class="support-top-cta" href="#support">SUPPORT FINALLY</a>
       <a class="store-cta" href="https://www.meta.com/experiences/finally-vr-video-player/1150511758154268/">Meta Quest Store →</a>
@@ -723,13 +723,13 @@
   <div class="note"><p><strong>Installing Finally?</strong> Use the <a href="https://www.meta.com/experiences/finally-vr-video-player/1150511758154268/">Meta Horizon Store listing</a> or the <a href="https://play.google.com/store/apps/details?id=com.coldbricks.finallyplayer">Google Play listing for Samsung Galaxy XR</a>. Step-by-step setup guides: <a href="/connect/">Mac, Windows, NAS &amp; DLNA</a> · <a href="/galaxy-xr/">Galaxy XR</a> · <a href="/photos/">3D SBS Photos</a>.</p></div>
   <p class="kicker">01 · basics</p>
   <h2>Start here</h2>
-  <p class="lede">Point at a video and tap the trigger to play it. To choose several files, start with <a href="#check-many">SELECT</a>.</p>
-  <div class="note warn"><p><strong>Check your version in the Lobby.</strong> This guide covers <strong>1.0.48</strong>. Store updates can reach headsets at different times. If you are testing the next build, see the <a href="#preview-1049">1.0.49 candidate preview</a>.</p></div>
+  <p class="lede">Tap a video to play it on release. Hold the trigger to <a href="#check-many">select several files</a>.</p>
+  <div class="note warn"><p><strong>Check the version in your Lobby.</strong> This manual covers <strong>1.0.49</strong>, submitted to both stores on December 17. Review and rollout can differ by headset. If you still have 1.0.48, use <span class="chip">SELECT</span> to start a selection.</p></div>
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">Headset and build</th><th scope="col">Where to start</th></tr></thead>
     <tbody>
-      <tr><td>Quest · 1.0.48 · code 140</td><td>Open <a href="#club">the Lobby</a> for local storage, USB and network sources. Use <a href="#controls">controller shortcuts</a> for playback and scrolling.</td></tr>
-      <tr><td>Galaxy XR · 1.0.48 · code 10140</td><td>See <a href="#platforms">Quest and Galaxy XR</a> for platform differences. The audio, loop and VIBES instructions below cover both builds.</td></tr>
+      <tr><td>Quest · 1.0.49 · code 141</td><td>Open <a href="#club">the Lobby</a> for local storage, USB and network sources. Use <a href="#controls">controller shortcuts</a> for playback and scrolling.</td></tr>
+      <tr><td>Galaxy XR · 1.0.49 · code 10141</td><td>See <a href="#platforms">Quest and Galaxy XR</a> for platform differences. The audio, loop and VIBES instructions below cover both builds.</td></tr>
       <tr><td>Older builds</td><td>Follow the controls on your headset. Version badges in <a href="#new">What’s new</a> show when a feature was added. Past measurements stay with the tested build in <a href="#specs">Tests &amp; metrics</a>.</td></tr>
     </tbody>
   </table></div>
@@ -741,7 +741,7 @@
     <li><strong>Modern SMB setup</strong> — test server sign-in, choose a shared-folder card, drill through folder rows, test the exact selection, and save only when you press <strong>Add &amp; browse</strong>. Empty or mixed folders are valid; there is no media-percentage rule.</li>
     <li><strong>Calmer controls</strong> — SIMPLE is now PLAY · VIEW · PICTURE · HELP · PRO, with larger transport and placement targets, CLOSER/FARTHER/ZOOM controls, and individual reset help. Advanced placement, subtitle, loop, keying, and setup tools remain in PRO.</li>
     <li><strong>Stable pointing</strong> — live progress, marquee, slider, and scrub repaints preserve settled hit geometry; controller targets use more forgiving acquisition areas without changing visible slider calibration.</li>
-    <li><strong>Safer controller input</strong> — title change requires the same hand to hold grip plus a mostly vertical stick for 600 ms, then return fully neutral before it can fire again. Galaxy controller bodies use grip pose while lasers use aim pose.</li>
+    <li><strong>Controller shortcuts.</strong> For the current grip and stick gestures, see <a href="#controls">Controls</a>.</li>
     <li><strong>Handy disclosure</strong> — the first HandyFeeling connection requires an explicit controller-native disclosure and CONNECT action; Forget revokes the acknowledgement and clears recoverable saved-key state.</li>
   </ul>
   <p><strong>Two reading lanes:</strong> Start here through Bug reports is <strong>Daily Use</strong>. <a href="#specs">Engineering Receipts</a>, <a href="#theory">Theory of Operation</a>, and <a href="#deeper">Deeper</a> are optional appendices; you do not need them to set up a source or watch a title.</p>
@@ -762,11 +762,14 @@
 
 <section id="new">
   <p class="kicker">01A · what's new</p>
-  <h2>What's new through 1.0.48</h2>
-  <p class="lede">Version 1.0.48 makes it easier to choose what drives music haptics. Version 1.0.47 changed how the player handles movie audio, seeking and loop exits.</p>
+  <h2>What's new through 1.0.49</h2>
+  <p class="lede">In 1.0.49, hold the trigger on a video to start selecting files. You can also see your queue position, stop after the current video and keep your checks as you browse remote pages.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Since</th></tr></thead>
     <tbody>
+      <tr><td><a href="#check-many">Hold to select</a></td><td>Tap for playback or hold to check the first file. Tap more files to change the selection.</td><td><span class="ver">1.0.49</span></td></tr>
+      <tr><td><a href="#queue-end">Queue controls</a></td><td>See your position under NEXT. Choose END to finish after this video, or KEEP to cancel the stop.</td><td><span class="ver">1.0.49</span></td></tr>
+      <tr><td><a href="#preview-1049">Files and downloads</a></td><td>Review partial batches and keep the original when a safe move is unavailable.</td><td><span class="ver">1.0.49</span></td></tr>
       <tr><td><a href="#music-drive">Choose sound or tempo</a></td><td>MUSIC › VIBES · automatic headroom for loud recordings, clearer trigger modes and a control for tapping the beat</td><td><span class="ver">1.0.48</span></td></tr>
       <tr><td><a href="#ble-return">Reconnect after switching apps</a></td><td>Finally releases the Lovense Bluetooth connection in the background. Reconnect from the remembered device.</td><td><span class="ver">1.0.48</span></td></tr>
       <tr><td><a href="#movie-audio">Movie audio</a> and <a href="#loops">loop exits</a></td><td>In-player sound effects, improved forward seeks near the end of a video and a way to scrub past a loop</td><td><span class="ver">1.0.47</span></td></tr>
@@ -780,7 +783,7 @@
       <tr><td><a href="#loops">Stream cancel, 200-char renames &amp; async tracks</a></td><td>Buffered network open abort · transactional folder renames · pending track sync</td><td><span class="ver">1.0.44</span></td></tr>
       <tr><td><a href="#loops">Instant SMB/SSD seeking &amp; chapter jumps</a></td><td>Shared SMB seek reservoir · 0.5 s post-seek start · clean MKV keyframe cues · 512 KB USB-C SSD reader</td><td><span class="ver">1.0.43</span></td></tr>
       <tr><td><a href="#sources">Zero-config DLNA Direct Play (UMS + Win 11)</a></td><td><span class="chip">SOURCES</span> → DLNA · 50 GB+ 8K VR Direct Play out of the box</td><td><span class="ver">1.0.43</span></td></tr>
-      <tr><td><a href="#photos">SMB/WebDAV/FTP photo thumbnails + PHOTO STICK</a></td><td>Vault cover/list art · Photo <span class="chip">PLAY</span> → <span class="chip">Stick: Next/Prev · Move Only · L Skip / R Move</span></td><td><span class="ver">1.0.43</span></td></tr>
+      <tr><td><a href="#photos">SMB/WebDAV/FTP photo thumbnails + PHOTO STICK</a></td><td>Vault cover/list art · Photo <span class="chip">PLAY</span> → <span class="chip">PHOTO STICK · Next/Prev, Position Only or Dual</span></td><td><span class="ver">1.0.43</span></td></tr>
       <tr><td><a href="#vibes">VIBES preamp, EXPAND headroom &amp; quick VIBE dial</a></td><td><span class="chip">MUSIC</span> → <span class="chip">VIBES</span> · dB graph · full ADSR · trigger quick strip</td><td><span class="ver">1.0.42</span></td></tr>
       <tr><td><a href="#next">LIGHTS 20–240 Hz graph, LIGHT SYNC &amp; GLOW page</a></td><td><span class="chip">MUSIC</span> → <span class="chip">LIGHTS</span> → <span class="chip">GLOW</span></td><td><span class="ver">1.0.40</span></td></tr>
       <tr><td><a href="#music">Music player + EQ</a></td><td>Cockpit <span class="chip">MUSIC</span> tab · LIBRARY · QUEUE · NOW · EQ</td><td><span class="ver">1.0.39</span></td></tr>
@@ -790,15 +793,15 @@
       <tr><td><a href="#ai">2D → 3D studio, CLARITY (FSR 1), AI BACKGROUND</a></td><td>Cockpit picture pages</td><td><span class="ver">1.0.38</span> <span class="ver exp">EXPERIMENTAL</span></td></tr>
     </tbody>
   </table></div>
-  <h3 id="preview-1049">Preview · 1.0.49 release candidate</h3>
-  <div class="note"><p><strong>For testers on Quest code 141 or Galaxy XR code 10141.</strong> Check the Lobby version first. The controls below are part of the candidate build and may differ from your store installation.</p></div>
+  <h3 id="preview-1049">Using the new controls in 1.0.49</h3>
+  <div class="note"><p><strong>Quest 141 · Galaxy XR 10141.</strong> The trigger gesture works in the Vault and on selectable video rows in DLNA, WebDAV and Stash.</p></div>
   <ol class="steps">
-    <li><strong>Play one file.</strong> Point at a video in the Vault and squeeze the trigger briefly. Playback starts when you release it.</li>
-    <li><strong>Select several.</strong> Hold the trigger steady on a selectable video for about half a second (450 ms). The first check appears while you are still holding. Release, then tap more files to check or uncheck them. The same gesture works on selectable remote video rows.</li>
-    <li><strong>Scroll instead.</strong> Start dragging the list as you press. A drag cancels the pending tap. Use the scroll bar for a longer jump.</li>
-    <li><strong>Finish after this video.</strong> On PLAY, find the queue name and position. Choose <span class="chip">END</span> to let the current video finish without starting the next one. Choose <span class="chip">KEEP</span> to restore automatic advance. Manual skips still work.</li>
+    <li><strong>Play one file.</strong> With selection off, point at a video row or cover and briefly squeeze the trigger. Playback starts when you release it.</li>
+    <li><strong>Select several.</strong> Hold the trigger steady for just under half a second (450 ms). The first check appears while you are still holding. Release, then tap more videos to check or uncheck them. Tap the selection count to clear the checks and leave selection mode.</li>
+    <li><strong>Scroll the Vault.</strong> Start dragging the list before the hold completes. A drag cancels the pending tap. Use the scroll bar for longer jumps.</li>
+    <li id="queue-end"><strong>Finish after this video.</strong> Open PLAY and look under NEXT for your position in the queue. Choose <span class="chip">END</span> to stop when this video ends. Choose <span class="chip">KEEP</span> to cancel that stop. Your usual autoplay setting still applies. Manual skips remain available. Clear any active A–B loop so playback can reach the end.</li>
   </ol>
-  <p><strong>Large folders.</strong> In the Vault, press ALL again when prompted to continue a selection in batches of 10,000. Check the count before accepting a partial queue. A remote folder queue can include up to 2,000 videos.</p>
+  <p><strong>Large folders.</strong> The Vault selects up to 10,000 matches per batch. Press ALL again when prompted to continue. In DLNA, WebDAV and Stash, ALL applies to the current page. Checks persist as you browse more pages. A folder queue in these browsers can include up to 2,000 videos. Check the count before accepting a partial queue.</p>
   <p><strong>File operations.</strong> A move within the same SMB share can use a server rename. If a safe move is unavailable, the player offers a copy and leaves the original in place. An interrupted download can restart from the beginning if the server cannot confirm that the file is unchanged.</p>
   <p><strong>Music haptics.</strong> This build changes how 100% THRESHOLD clears queued output in both drive modes. After you lower it, output waits for fresh audio. Use <span class="chip">STOP TOY</span> to disarm.</p>
 </section>
@@ -831,7 +834,7 @@
       <tr><td>Can I choose another audio track?</td><td>Yes for ordinary ExoPlayer-backed containers. Tap <span class="chip">AUDIO</span> for the multi-track list (language chips, remembered preference) and the <strong>AUDIO studio</strong> — SIMPLE Night soft, or PRO EQ / dynamics / stereo width. The shared path is disabled for prepared ISO/SSIF playback. Finally does not invent a missing dub or ask Plex to transcode one.</td></tr>
       <tr><td>Can I load an external subtitle file?</td><td>Yes. Start an ordinary video, open the quick strip or PLAY page, and choose <span class="chip">LOAD SUBTITLE</span>. Pick an SRT, VTT, ASS, or SSA file up to 4 MiB. Local/SMB (and WebDAV same-folder) sidecars can auto-pick. <span class="chip">MOVE SUBS</span> free-drags the caption on the picture; <span class="key">B</span> saves. Stills and the special ISO/MVC path are excluded.</td></tr>
       <tr><td>Does Finally support ChloeVibes or <code>.funscript</code> files?</td><td>Yes. ChloeVibes is integrated into Finally, so no second app is required. Open <span class="chip">GLOBAL SETTINGS</span> &rarr; <span class="chip">CHLOEVIBES</span>, connect and explicitly ARM a compatible Bluetooth accessory, then use a readable sidecar with the same complete basename as the video. Stroke length/speed caps tame wild scripts. <strong>The Handy</strong> can use a HandyFeeling connection key (Wi‑Fi) from the same panel family; review and accept the in-app network disclosure before its first cloud request. See <a href="#haptics">ChloeVibes haptics</a>.</td></tr>
-      <tr><td>Stick moves the picture closer but nothing resets?</td><td>On the current 1.0.8 candidate, stick ↕ is Distance (the slider moves). Stick-click homes Distance + Zoom and recenters. Point at an individual slider and click the stick to reset only that control.</td></tr>
+      <tr><td>Stick moves the picture closer but nothing resets?</td><td>During video playback, stick ↕ is Distance (the slider moves). Stick-click homes Distance + Zoom and recenters. Point at an individual slider and click the stick to reset only that control.</td></tr>
       <tr><td>What happens to surround audio?</td><td>Finally keeps up to eight-channel tracks eligible, uses headset hardware when available, and falls back to its bundled FFmpeg audio path for AC-3, E-AC-3, and DTS when needed. Android's audio system performs the headset downmix.</td></tr>
       <tr><td>Are chapters supported?</td><td>Yes when the container exposes them: Blu-ray playlist marks and Media3 multi-period chapter marks show CHAPTER chips (including in SIMPLE). The code-28 resume-plus-authored-seek route remains a historical Quest receipt; DVD menu navigation is still not claimed.</td></tr>
       <tr><td>Does HDR work?</td><td>A focused 1080p60 AV1 Main 10 HDR10 file reached the hardware decoder and recovered after seek on Quest 3 and Galaxy XR. That is decode-path proof, not a blanket HDR tone-map, output-accuracy, 4K/8K, or every-profile guarantee.</td></tr>
@@ -854,17 +857,18 @@
       <tr><td>Click / confirm</td><td>Point at a control and tap <span class="key">Trigger</span>. With playback panels closed, the trigger opens the quick strip.</td></tr>
       <tr><td>Play / pause</td><td><span class="key">A</span></td></tr>
       <tr><td>Mute</td><td><span class="key">Grip</span> + <span class="key">A</span></td></tr>
-      <tr><td>Seek</td><td><span class="key">Stick ← →</span> (either hand) · on a photo: previous / next file</td></tr>
+      <tr><td>Seek</td><td><span class="key">Stick ← →</span> during video playback. See <a href="#photos">PHOTO STICK</a> for photo navigation.</td></tr>
       <tr><td>Distance (flat + immersive)</td><td><span class="key">Stick ↕</span> with the menu closed — one canonical Distance value. Flat is a physical panel; VR180 / VR360 / fisheye / passthru lean the scene closer or farther. The cockpit Distance slider tracks and the value saves per title. Cinema range about 0.22–8.0</td></tr>
-      <tr><td>Zoom (optical / size)</td><td>Immersive optical zoom and flat window size live on the PLACE/VIEW sliders and grip+stick size chord — not on free stick ↕. Zoom range up to 6× where the cockpit exposes it</td></tr>
-      <tr><td>Flat: window size</td><td><span class="key">Grip</span> + <span class="key">Stick ← →</span> — shrink / enlarge in place</td></tr>
+      <tr><td>Zoom or window size</td><td>Adjust <span class="chip">ZOOM</span> in the placement controls. It changes optical zoom for immersive video or window size for flat video.</td></tr>
+      <tr><td>Video height</td><td>With the panel released, hold <span class="key">Grip</span> and push the stick left to raise the picture or right to lower it.</td></tr>
       <tr><td>List navigation</td><td><span class="key">Stick ↕</span> with the menu open</td></tr>
       <tr><td>Scroll through the Vault</td><td>Start dragging as you squeeze <span class="key">Trigger</span>. Release while moving to coast. You can also drag the scroll bar.</td></tr>
-      <tr><td>Choose multiple files</td><td>Press <a href="#check-many">SELECT</a> and check the files you want. The <a href="#preview-1049">1.0.49 preview</a> also supports a stationary hold.</td></tr>
-      <tr><td>Prev / next title</td><td>Same-hand <span class="key">Grip</span> + <span class="key">Stick ↓ / ↑</span>; hold one mostly vertical direction steadily for 600 ms, then release grip and return the stick to neutral before another title change</td></tr>
+      <tr><td>Choose multiple files</td><td>Hold the trigger on a video until the first check appears, or press <a href="#check-many">SELECT</a>. Tap additional files to toggle their checks.</td></tr>
+      <tr><td>Next, restart or previous</td><td>Center the stick. Hold <span class="key">Grip</span> on the same hand and push firmly up for the next video. Push down to restart, then down again within one second for the previous video. Within the first three seconds, one down press goes straight to the previous video. Center the stick between pushes. Grip can stay held.</td></tr>
       <tr><td>Drag the world (dome)</td><td>Hold <span class="key">Grip</span>, then pull that same hand's <span class="key">Trigger</span> and drag — grab-the-world</td></tr>
       <tr><td>Full reset</td><td><span class="key">Stick click</span> — Distance <code>D1.00</code>, Zoom <code>Z1.00</code>, height/slide/drag zeroed, content on gaze</td></tr>
-      <tr><td>Eye swap</td><td><span class="key">Y</span> by default, <span class="key">B</span> after the optional B/Y swap — also the <span class="chip">Eyes</span> cell on PLAY</td></tr>
+      <tr><td>Stereo layout</td><td><span class="key">Y</span> switches between side-by-side and over-under during playback. Use <span class="key">B</span> if you swapped the B/Y buttons.</td></tr>
+      <tr><td>Eye order</td><td>For reversed left and right views, open PLAY and choose <span class="chip">SWAP L/R EYES</span>.</td></tr>
       <tr><td>Move the menu panel</td><td>Point at it + hold <span class="key">Grip</span> + move your hand</td></tr>
       <tr><td>Menu pull / push</td><td>While grip-holding: <span class="key">Stick ↕</span> slides it along the ray</td></tr>
       <tr><td>Resize the menu</td><td>While grip-holding: <span class="key">Stick ← →</span></td></tr>
@@ -880,12 +884,12 @@
       <tr><td>Immersive video · menu closed</td><td><span class="key">↑ ↓</span></td><td>Distance — lean the scene closer or farther (same value as the Distance slider)</td></tr>
       <tr><td>Flat video · menu closed</td><td><span class="key">↑ ↓</span></td><td>Distance — move the screen physically closer or farther</td></tr>
       <tr><td>Either video · menu closed</td><td>Stick click</td><td>Full placement reset: D1.00 / Z1.00 + recenter on gaze</td></tr>
-      <tr><td>Photo</td><td><span class="key">← →</span></td><td>Previous or next file</td></tr>
+      <tr><td>Photo · default mode</td><td><span class="key">← →</span></td><td>Previous or next photo. The other two <a href="#photos">PHOTO STICK modes</a> use the on-screen buttons to skip.</td></tr>
       <tr><td>Grip-holding the menu panel</td><td><span class="key">↑ ↓</span> · <span class="key">← →</span></td><td>Push forward sends the panel away, pull brings it in — the same grammar as a flat screen · resize it</td></tr>
-      <tr><td>Not panel-holding</td><td><span class="key">Grip</span> + <span class="key">↓ / ↑</span></td><td>Previous or next title</td></tr>
+      <tr><td>Video · panel released</td><td><span class="key">Grip</span> + <span class="key">↑ / ↓</span></td><td>Up for next. Down to restart. Down twice for previous.</td></tr>
     </tbody>
   </table></div>
-  <p>Context wins: panel-holding takes precedence, photos repurpose horizontal seek for album navigation, and the ordinary closed-video map applies otherwise. The title-change hold cancels on wobble, grip release, direction reversal, or a conflicting mode; held startup input cannot skip a title.</p>
+  <p>When you grab a menu, the stick moves or resizes that panel. Release the panel before using video shortcuts. To skip to the preceding video directly, choose <span class="chip">PREV</span> on screen.</p>
   <p><strong>Haptics:</strong> a hover tick and click pulse on the pointing hand. The GLOBAL SETTINGS master toggle remains, and a saved <strong>HAPTIC STRENGTH</strong> slider scales later pulses from <span class="chip">OFF</span> to <span class="chip">100%</span>. Quest defaults to 100%; Galaxy XR defaults to 55%. <strong>Hard rule:</strong> grip away from the panel does nothing — no accidental grabs.</p>
   <div class="note"><p><strong>Galaxy XR note.</strong> Controller bodies follow grip poses while lasers follow aim poses. The corrected left-controller basis/winding and body rendering looked good on-head in the historical c10098 side-by-side debug build; that observation is not relabeled as exact c10099 signed/store parity.</p></div>
 </section>
@@ -899,7 +903,7 @@
   <div class="tbl-wrap"><table>
     <thead><tr><th>Chip</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td><span class="chip">SELECT</span></td><td>Enter selection mode — tap row boxes, then <span class="chip">FAV</span> / <span class="chip">DEL</span> / <span class="chip">HIDE</span> / <span class="chip">COLOR</span> act on the whole set. A <span class="chip">HIDDEN</span> chip appears when hidden rows exist so you can show or re-filter them</td></tr>
+      <tr><td><span class="chip">SELECT</span></td><td>Check files for FAV, HIDE, COLOR or playlist actions. <span class="chip">DEL</span> opens a separate confirmation for one focused file. Review its name before confirming.</td></tr>
       <tr><td><span class="chip">LIST</span> / <span class="chip">COVER</span> / <span class="chip">DETAILS</span></td><td>Cycle the vault between the list layout, the cover-art shelf and, since 1.0.39, the sortable <a href="#details-view">DETAILS</a> columns</td></tr>
       <tr><td><span class="chip">♪ MUSIC</span></td><td>Open the music library (1.0.39; see <a href="#music">Music</a>). Lit while a song plays</td></tr>
       <tr><td><span class="chip">RESUME</span></td><td>One tap back into the last video you played (1.0.39). The wide teal chip mid-row</td></tr>
@@ -943,9 +947,9 @@
   <p>When the vault overflows, a slim <strong>scroll bar</strong> rides the right edge — a dim neon thumb sized by how much of the list you're seeing. Point at it and drag for an absolute jump, or tap anywhere on the track and the thumb lands under your laser. Stick ↕ still works; it's just no longer the only way.</p>
   <p>One honest line while we're here: every list now reaches its final entries — earlier builds carried a capacity bug that hid the last two rows of any overflowing list. 0.3.14 fixed the math.</p>
   <h3 id="check-many">Select several files</h3>
-  <p>In <strong>1.0.48</strong>, press <span class="chip">SELECT</span> first. Choose the checkbox beside each file and watch the count change. Use <span class="chip">ALL</span> where available. Review the count before choosing a bulk action.</p>
-  <p>If some checked files are already favorites, pressing <span class="chip">★ FAV</span> marks the whole selection as favorites. Press it again to remove the mark from all of them. <span class="chip">HIDE</span> and <span class="chip">COLOR</span> use the same rule.</p>
-  <p>Leave <span class="chip">SELECT</span> to clear your checks. Trying the next build? See <a href="#preview-1049">tap to play and hold to select</a>.</p>
+  <p>Hold the trigger on a video until a check appears, or press <span class="chip">SELECT</span> first. In selection mode, tap a file or its checkbox to toggle it. In COVER view, tap the cover itself. A badge shows which covers are checked. Folders still open for browsing.</p>
+  <p><span class="chip">FAV</span> marks the entire selection if any checked file is missing a favorite mark. If all are favorites, it removes the marks. <span class="chip">HIDE</span> can clear the checks when files disappear from view. <span class="chip">COLOR</span> cycles through the palette, including no color.</p>
+  <p>Tap the count or <span class="chip">SELECT</span> to clear the checks and leave selection mode. For large selections, read <a href="#preview-1049">how ALL works across pages</a>.</p>
   <h3>The chips explain themselves</h3>
   <p>Rest the laser on any chip in the bottom rows and the footer describes what it does before you commit — <em>"HIDE · remove checked rows from the list — deletes nothing."</em> No more pressing to find out.</p>
   <h3>Posters on the rows</h3>
@@ -1210,11 +1214,11 @@
     <li><span class="chip">STOP TOY</span> sits on the bottom rail of every MUSIC rack, with a <span class="chip">TOY</span> / <span class="chip">STOP</span> chip on every cockpit page and <span class="chip">TOY STOP</span> in the Lobby while a toy is live. One press sets the motors to zero and disarms. It is always one press.</li>
     <li>One owner at a time: music vibes or a video's <code>.funscript</code>, never both. Switching <strong>SOURCE: MUSIC</strong> / <strong>SOURCE: SCRIPT</strong> stops the toy.</li>
   </ul>
-  <div class="note warn"><p><strong>To stop and disarm, press <span class="chip">STOP TOY</span>.</strong> On 1.0.48, output can continue at 100% THRESHOLD with Auto-Sense active in Sound mode, or while a previous hit fades. Use the stop control whenever you want output to end. Turning VIBES off leaves the device armed.</p></div>
+  <div class="note warn"><p><strong>To stop and disarm, press <span class="chip">STOP TOY</span>.</strong> Turning VIBES off leaves the device armed. In 1.0.49, setting THRESHOLD to 100% clears queued music output in both drive modes. The player waits for fresh audio when you lower it. In 1.0.48, Auto-Sense or a fading hit could still produce output at 100%.</p></div>
   <p id="ble-return"><strong>Switching apps in 1.0.48.</strong> When Finally goes into the background, it releases an active or connecting Lovense Bluetooth device. When you return, tap the remembered device to reconnect. This change applies to Bluetooth. The Handy uses a separate Wi-Fi connection.</p>
 
   <div class="draft">
-    <p class="draft-label">MUSIC › VIBES · 1.0.48</p>
+    <p class="draft-label">MUSIC › VIBES · 1.0.49</p>
     <h3 id="music-drive">Choose what drives a hit</h3>
     <p><span class="chip">DRIVE: SOUND</span> is the default. Watch the four-second graph. A hit begins when the signal crosses the THRESHOLD line. Lower the line for more hits. Raise it to pick out stronger peaks. <strong>BEAT OFF</strong> means the beat detector is idle while Sound mode follows the audio.</p>
     <p><span class="chip">DRIVE: TEMPO</span> follows the beat detector. Use <span class="chip">TAP TEMPO</span> to set the pulse yourself. THRESHOLD acts as a silence gate in this mode. Use RHYTHM to add offbeat accents.</p>
@@ -1582,7 +1586,7 @@
 <section id="iso">
   <p class="kicker">09 · discs</p>
   <h2>Blu-ray ISO, MVC &amp; physical DVD</h2>
-  <p class="lede">The current 1.0.8 signed candidate (Quest c99 / Galaxy c10099) carries a narrow, explicit set of decrypted H.264/MVC routes at 1.0×. Quest retains production-route receipts from code 28 and earlier; those are historical device evidence. c99/c10099 has not received a complete MVC, SMB, or WebDAV device matrix, so route contract and measured acceptance remain separate.</p>
+  <p class="lede">The routes below cover decrypted H.264/MVC video at 1.0×. Historical Quest tests apply to the builds and sources named in their results. Check your own file and source on your headset.</p>
 
   <h3>Supported today / not today</h3>
   <div class="tbl-wrap"><table>
@@ -1693,7 +1697,13 @@
   <h2>Photos</h2>
   <p class="lede">Same vault, same lenses, same dome — full resolution.</p>
   <p>Stills live in the library beside videos and project through the identical lens system: a VR180 photo wraps the half-dome, a flat photo is a panel you can place and curve. On a photo, Menu / Back opens the full cockpit directly — the quick strip is transport, and a still doesn't need one. Camera originals render at full sensor resolution on the dome — up to 8192px wide.</p>
-  <p>Stills navigate by stick: <span class="key">Stick ← →</span> steps to the <strong>previous / next file</strong> within a strict horizontal cone so pushing forward/back for distance on 3D photos never skips files by accident. On the photo <span class="chip">PLAY</span> page (1.0.43), the <strong>PHOTO STICK</strong> chip cycles <span class="chip">Stick: Next/Prev</span> (default), <span class="chip">Stick: Move Only</span> (freezes stick skips completely while positioning 3D stills; on-panel NEXT/PREV buttons still step), and <span class="chip">Stick: L Skip · R Move</span> (left thumbstick skips photos, right thumbstick adjusts distance). With <em>Show remote posters</em> enabled in <span class="chip">CFG</span>, SMB, WebDAV, and FTP photo folders also decode sampled thumbnails (cropped to a single eye on 3D SBS/OU photos) directly in the Vault.</p>
+  <p>On the photo PLAY page, choose <span class="chip">PHOTO STICK</span> to cycle through three modes. The on-screen PREV and NEXT buttons work in all three.</p>
+  <ul>
+    <li><strong>Next/Prev (default).</strong> Move the stick horizontally to change pictures or vertically to adjust distance. Hold Grip and move left or right to adjust height.</li>
+    <li><strong>Position Only.</strong> Use the stick vertically for distance. Hold Grip and move vertically for height or horizontally to slide the picture. Use the buttons to change photos.</li>
+    <li><strong>Dual.</strong> Move the left stick vertically for height and the right stick vertically for distance. Use the buttons to change photos.</li>
+  </ul>
+  <p>Enable <em>Show remote posters</em> in <span class="chip">CFG</span> to see sampled photo thumbnails in the Vault for SMB, WebDAV and FTP. For stereo images, the thumbnail shows one eye.</p>
   <h3>Slideshow</h3>
   <p>On a photo, the PLAY chip runs the show: <span class="chip">START SLIDESHOW</span> begins it, <span class="chip">PAUSE SLIDESHOW</span> holds it, and the chip reports the current dwell — <em>N seconds per photo</em>.</p>
   <ul>
@@ -1769,7 +1779,7 @@
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">Capability</th><th scope="col">Meta Quest</th><th scope="col">Samsung Galaxy XR</th></tr></thead>
     <tbody>
-      <tr><td>Current manual identity</td><td><code>1.0.48</code>, version code 140</td><td><code>1.0.48</code>, version code 10140</td></tr>
+      <tr><td>Current manual identity</td><td><code>1.0.49</code>, version code 141</td><td><code>1.0.49</code>, version code 10141</td></tr>
       <tr><td>Distribution</td><td>Meta Horizon Store is the public path; store rollout can lag this page, so the in-headset version remains the authority</td><td>Google Play is the Galaxy XR path; store rollout can lag this page, so the in-headset version remains the authority</td></tr>
       <tr><td>Launch</td><td>Straight into the Lobby (when your vault has titles)</td><td>Library first — tap <span class="chip">ENTER THE LOBBY</span></td></tr>
       <tr><td>Passthrough</td><td>Meta passthrough layer</td><td>System blend-through — same controls, same keying</td></tr>
@@ -1795,7 +1805,7 @@
     <tbody>
       <tr><td>Warped shape</td><td>PLAY → <span class="chip">AUTO</span> to re-detect — or audition the lens row (a "slightly zoomed" fisheye is usually 180 vs 190)</td></tr>
       <tr><td>Double vision</td><td>PLAY → <span class="chip">Eyes</span> · or <span class="chip">AUTO</span></td></tr>
-      <tr><td>Scene too close / stuck after stick</td><td>Stick-click for full reset (D1.00 / Z1.00 + recenter), or use VIEW → <span class="chip">CLOSER</span>/<span class="chip">FARTHER</span>/<span class="chip">RESET PLACE + EYES</span>. On the current 1.0.8 candidate, Distance moves with stick ↕. Point at one slider and click the stick to reset only that control</td></tr>
+      <tr><td>Scene too close / stuck after stick</td><td>Stick-click for full reset (D1.00 / Z1.00 + recenter), or use VIEW → <span class="chip">CLOSER</span>/<span class="chip">FARTHER</span>/<span class="chip">RESET PLACE + EYES</span>. Use stick ↕ for Distance. Point at one slider and click the stick to reset only that control</td></tr>
       <tr><td>Eye strain</td><td>PLACE / EYES → depth position and eye height · <span class="chip">Reset place + eyes</span></td></tr>
       <tr><td>Ends instantly</td><td>Resume was at the last frame — the next open starts clean</td></tr>
       <tr><td>Silent MKV</td><td>Check mute, volume, and the selected audio track. AC-3, E-AC-3, and DTS can use Finally's FFmpeg fallback, but the exact codec, profile, and file still matter; compare a known-good local file and report the result</td></tr>
@@ -1963,7 +1973,7 @@
   <h2>Testing &amp; technical specifications</h2>
   <p class="lede">Optional measured receipts, real parameters, and explicit limits—the sheet packed with a serious lens or microphone. For ordinary help, jump to <a href="#fixit">Fix it</a> or <a href="#diagnostics">Bug reports</a>.</p>
   <div class="note"><p><strong>Evidence language.</strong> <em>Device</em> means the named physical headset executed the path. <em>Device + observer</em> adds a human inspection of that exact run. <em>Host</em> means deterministic workstation/JVM/native coverage. One fixture proves that fixture and path; it does not silently become universal codec, NAS, disc, thermal, or comfort support.</p></div>
-  <div class="note warn"><p><strong>Check your installed version.</strong> This manual covers <strong>1.0.48 (Quest c140 / Galaxy XR c10140)</strong>. Store rollouts can differ. Each measurement below belongs to the named build and headset.</p></div>
+  <div class="note warn"><p><strong>Check your installed version.</strong> This guide covers <strong>1.0.49 (Quest c141 / Galaxy XR c10141)</strong>. The two store uploads were confirmed on December 17. Review and availability can vary. Historical measurements belong to the build and headset named in each entry.</p></div>
   <div class="note"><p><strong>Measurement-card notation.</strong> The benchmark cards identify the test article, operating condition, measured characteristic, and reference gate. Solid traces are recorded samples or run points; dashed lines are reference gates or limits. A line joining discrete points preserves test order only—it is not an interpolated performance claim. Workstation capacity is test-cell context; headset plots remain headset measurements.</p></div>
 
   <h3>Recorded lab</h3>
