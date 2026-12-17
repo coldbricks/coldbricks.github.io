@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finally VR Video Player Field Manual — Quest, Galaxy XR, NAS/SMB, DLNA, Music &amp; Photos</title>
-<meta name="description" content="Field manual for Finally VR Video Player 1.0.46 on Meta Quest and Samsung Galaxy XR: local files, NAS/SMB, Jellyfin &amp; Emby, DLNA folder playback, shared seek reservoirs, frame-exact A-B/C-D loops, VR180/360, music + club lights, ChloeVibes, and 3D photos.">
+<meta name="description" content="Field manual for Finally VR Video Player 1.0.48 on Meta Quest and Samsung Galaxy XR: local files, NAS/SMB, Jellyfin &amp; Emby, DLNA folder playback, shared seek reservoirs, frame-exact A-B/C-D loops, VR180/360, music + club lights, ChloeVibes, and 3D photos.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://finallyvr.com/finally/manual/">
 <style>
@@ -216,6 +216,7 @@
     text-shadow: 0 0 1px #FFFFFF, 0 0 5px rgba(200,16,46,0.72), 0 0 17px rgba(200,16,46,0.42);
   }
   section { margin-bottom: 4.2rem; scroll-margin-top: 4.5rem; }
+  section h3[id], section p[id] { scroll-margin-top: 4.5rem; }
   h2 {
     font-size: 1.55rem; font-weight: 650; color: var(--pink-soft); margin: 0 0 0.4rem;
     letter-spacing: 0.05em; text-wrap: balance;
@@ -667,7 +668,7 @@
     <span class="eyebrow">Field Manual</span>
     <h1>FINALLY</h1>
     <p class="tag"><b>offline · local · yours</b> — the VR video player that respects your library, your network, and your controls.</p>
-    <p class="hero-meta">covers v1.0.46 · quest code 138 · galaxy code 10138 · december 1, 2026</p>
+    <p class="hero-meta">covers v1.0.48 · quest code 140 · galaxy code 10140 · updated december 17, 2026</p>
     <div class="hero-actions">
       <a class="support-top-cta" href="#support">SUPPORT FINALLY</a>
       <a class="store-cta" href="https://www.meta.com/experiences/finally-vr-video-player/1150511758154268/">Meta Quest Store →</a>
@@ -722,18 +723,18 @@
   <div class="note"><p><strong>Installing Finally?</strong> Use the <a href="https://www.meta.com/experiences/finally-vr-video-player/1150511758154268/">Meta Horizon Store listing</a> or the <a href="https://play.google.com/store/apps/details?id=com.coldbricks.finallyplayer">Google Play listing for Samsung Galaxy XR</a>. Step-by-step setup guides: <a href="/connect/">Mac, Windows, NAS &amp; DLNA</a> · <a href="/galaxy-xr/">Galaxy XR</a> · <a href="/photos/">3D SBS Photos</a>.</p></div>
   <p class="kicker">01 · basics</p>
   <h2>Start here</h2>
-  <p class="lede">Point the laser. Pull the trigger. That's most of Finally.</p>
-  <div class="note warn"><p><strong>Read the installed version in the Lobby.</strong> This manual covers <strong>Finally 1.0.46 &mdash; Quest code 138 / Galaxy XR code 10138</strong>. Store rollouts can reach devices at different times; the version shown inside your headset Lobby remains the authority.</p></div>
+  <p class="lede">Point at a video and tap the trigger to play it. To choose several files, start with <a href="#check-many">SELECT</a>.</p>
+  <div class="note warn"><p><strong>Check your version in the Lobby.</strong> This guide covers <strong>1.0.48</strong>. Store updates can reach headsets at different times. If you are testing the next build, see the <a href="#preview-1049">1.0.49 candidate preview</a>.</p></div>
   <div class="tbl-wrap"><table>
-    <thead><tr><th scope="col">Reference identity</th><th scope="col">How this manual applies</th></tr></thead>
+    <thead><tr><th scope="col">Headset and build</th><th scope="col">Where to start</th></tr></thead>
     <tbody>
-      <tr><td>Quest · 1.0.46 · code 138</td><td>SeekMap-aware sparse-GOP scrubbing, locked VR transport slider drags, frame-exact A–B &amp; C–D cascade loops across 0.25&times;–3&times; speed (including EOF wraps), shared progressive seek reservoirs + 32 MiB disk back-window across SMB, WebDAV, DLNA, Jellyfin/Emby, Plex, Stash &amp; FTP, unit-speed playback start thresholds, plus 1.0.45 shared-folder <code>PLAY ALL</code> / multi-select playlists, 1.0.44 Jellyfin &amp; Emby Direct Play, and 1.0.43 zero-config DLNA, remote photo thumbnails, <code>PHOTO STICK</code> modes, Music/Lights/Vibes, 2D → 3D studio, and zero location permissions.</td></tr>
-      <tr><td>Galaxy XR · 1.0.46 · code 10138</td><td>Shared Android XR core built from the same codebase (<code>10000 + 138</code>) with all 7 in-app UI locales preserved in the Google Play AAB.</td></tr>
-      <tr><td>Older builds</td><td>Use the controls present in your installed build. Version badges (<span class="ver">1.0.38</span> – <span class="ver">1.0.46</span>) mark newer additions, and historical measurements in <a href="#specs">Engineering Receipts</a> remain tied to the exact build tested.</td></tr>
+      <tr><td>Quest · 1.0.48 · code 140</td><td>Open <a href="#club">the Lobby</a> for local storage, USB and network sources. Use <a href="#controls">controller shortcuts</a> for playback and scrolling.</td></tr>
+      <tr><td>Galaxy XR · 1.0.48 · code 10140</td><td>See <a href="#platforms">Quest and Galaxy XR</a> for platform differences. The audio, loop and VIBES instructions below cover both builds.</td></tr>
+      <tr><td>Older builds</td><td>Follow the controls on your headset. Version badges in <a href="#new">What’s new</a> show when a feature was added. Past measurements stay with the tested build in <a href="#specs">Tests &amp; metrics</a>.</td></tr>
     </tbody>
   </table></div>
   <div class="note"><p><strong>Startup film.</strong> Introduced in 1.0.1 and retained in 1.0.8, the mastered 1920&times;1080 startup intro uses a cleaned black field, restrained aviation layer, and final audio hold. The 244-frame / 24-fps film remains <strong>ON</strong> by default on cold start; <span class="chip">HIDE</span> is an explicit Global Settings choice after the first watch.</p></div>
-  <div class="note love"><p><strong>What this release carries:</strong> the Lobby/theme board uses continuous stick and laser-drag scrolling with hard clipping and explicit page affordances. During a drag or flick, the list keeps a bounded compositor scroll window, remaps hit testing analytically, and avoids re-baking the full panel for every laser crossing. The list/cover well is hard-clipped on every frame; Settings and theme panels use a lower redraw/supersample budget, with hover chrome kept separate from full bitmap work. On VR180 / VR360 / fisheye / alpha passthru, stick forward/back remains the same <strong>Distance</strong> value as the cockpit slider and per-title save; stick-click homes Distance + Zoom to <code>D1.00 / Z1.00</code> and recenters. These are the current implementation contracts; the headset remains the authority for feel under a particular library, network, and thermal condition.</p></div>
+  <div class="note love"><p><strong>Coming back after an update?</strong> Start with <a href="#new">what changed</a>, <a href="#music-drive">the new VIBES controls</a> or <a href="#loops">how to leave a loop</a>.</p></div>
   <h3>What 1.0.8 changes</h3>
   <p>1.0.8 tightens the paths people touch every day while preserving the advanced tools in PRO:</p>
   <ul>
@@ -761,11 +762,15 @@
 
 <section id="new">
   <p class="kicker">01A · what's new</p>
-  <h2>What's new through 1.0.46</h2>
-  <p class="lede">Smooth sparse-GOP scrubbing and locked VR sliders, frame-exact A–B / C–D loops at any speed, shared seek reservoirs across all seven network sources, DLNA/WebDAV/Stash shared-folder playback and multi-select playlists, Jellyfin &amp; Emby Direct Play, zero-config DLNA for Windows 11 &amp; Universal Media Server, SMB photo thumbnails, 3D photo stick modes, a built-in music player with Club Lights &amp; ChloeVibes, and on-device AI tools.</p>
+  <h2>What's new through 1.0.48</h2>
+  <p class="lede">Version 1.0.48 makes it easier to choose what drives music haptics. Version 1.0.47 changed how the player handles movie audio, seeking and loop exits.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Since</th></tr></thead>
     <tbody>
+      <tr><td><a href="#music-drive">Choose sound or tempo</a></td><td>MUSIC › VIBES · automatic headroom for loud recordings, clearer trigger modes and a control for tapping the beat</td><td><span class="ver">1.0.48</span></td></tr>
+      <tr><td><a href="#ble-return">Reconnect after switching apps</a></td><td>Finally releases the Lovense Bluetooth connection in the background. Reconnect from the remembered device.</td><td><span class="ver">1.0.48</span></td></tr>
+      <tr><td><a href="#movie-audio">Movie audio</a> and <a href="#loops">loop exits</a></td><td>In-player sound effects, improved forward seeks near the end of a video and a way to scrub past a loop</td><td><span class="ver">1.0.47</span></td></tr>
+      <tr><td><a href="#ai">3D STUDIO</a></td><td>See when adjustments are saved for later and when they affect the current picture.</td><td><span class="ver">1.0.47</span></td></tr>
       <tr><td><a href="#loops">Smooth sparse-GOP scrubbing &amp; locked VR sliders</a></td><td>SeekMap keyframe dedup · captured Scrub / Speed / Volume / Vibe drags · unified cockpit &amp; quick-strip seek</td><td><span class="ver">1.0.46</span></td></tr>
       <tr><td><a href="#loops">Frame-exact A–B &amp; C–D loops at any speed</a></td><td>Exact <span class="chip">A</span>/<span class="chip">C</span> landings even in FAST seek · 0.25&times;–3&times; lead scaling · seamless <span class="chip">C–D</span> handoff &amp; EOF wrap</td><td><span class="ver">1.0.46</span></td></tr>
       <tr><td><a href="#loops">Shared seek reservoirs across all 7 network sources</a></td><td>Warm byte reservoirs + 32 MiB disk back-window on SMB, WebDAV, DLNA, Jellyfin/Emby, Plex, Stash &amp; FTP · unit-speed start</td><td><span class="ver">1.0.46</span></td></tr>
@@ -785,6 +790,17 @@
       <tr><td><a href="#ai">2D → 3D studio, CLARITY (FSR 1), AI BACKGROUND</a></td><td>Cockpit picture pages</td><td><span class="ver">1.0.38</span> <span class="ver exp">EXPERIMENTAL</span></td></tr>
     </tbody>
   </table></div>
+  <h3 id="preview-1049">Preview · 1.0.49 release candidate</h3>
+  <div class="note"><p><strong>For testers on Quest code 141 or Galaxy XR code 10141.</strong> Check the Lobby version first. The controls below are part of the candidate build and may differ from your store installation.</p></div>
+  <ol class="steps">
+    <li><strong>Play one file.</strong> Point at a video in the Vault and squeeze the trigger briefly. Playback starts when you release it.</li>
+    <li><strong>Select several.</strong> Hold the trigger steady on a selectable video for about half a second (450 ms). The first check appears while you are still holding. Release, then tap more files to check or uncheck them. The same gesture works on selectable remote video rows.</li>
+    <li><strong>Scroll instead.</strong> Start dragging the list as you press. A drag cancels the pending tap. Use the scroll bar for a longer jump.</li>
+    <li><strong>Finish after this video.</strong> On PLAY, find the queue name and position. Choose <span class="chip">END</span> to let the current video finish without starting the next one. Choose <span class="chip">KEEP</span> to restore automatic advance. Manual skips still work.</li>
+  </ol>
+  <p><strong>Large folders.</strong> In the Vault, press ALL again when prompted to continue a selection in batches of 10,000. Check the count before accepting a partial queue. A remote folder queue can include up to 2,000 videos.</p>
+  <p><strong>File operations.</strong> A move within the same SMB share can use a server rename. If a safe move is unavailable, the player offers a copy and leaves the original in place. An interrupted download can restart from the beginning if the server cannot confirm that the file is unchanged.</p>
+  <p><strong>Music haptics.</strong> This build changes how 100% THRESHOLD clears queued output in both drive modes. After you lower it, output waits for fresh audio. Use <span class="chip">STOP TOY</span> to disarm.</p>
 </section>
 
 <section id="tutorial">
@@ -835,7 +851,7 @@
     <thead><tr><th>Action</th><th>Input</th></tr></thead>
     <tbody>
       <tr><td>Menu / back</td><td><span class="key">B</span> by default, or <span class="key">Y</span> after the optional swap. In the lobby it backs out through search, folders, and panels; during video it cycles strip → cockpit → hidden; a photo uses the full cockpit (see <a href="#cockpit">The Cockpit</a>)</td></tr>
-      <tr><td>Click / confirm</td><td><span class="key">Trigger</span> on a visible target. With playback panels closed, Trigger opens the quick strip</td></tr>
+      <tr><td>Click / confirm</td><td>Point at a control and tap <span class="key">Trigger</span>. With playback panels closed, the trigger opens the quick strip.</td></tr>
       <tr><td>Play / pause</td><td><span class="key">A</span></td></tr>
       <tr><td>Mute</td><td><span class="key">Grip</span> + <span class="key">A</span></td></tr>
       <tr><td>Seek</td><td><span class="key">Stick ← →</span> (either hand) · on a photo: previous / next file</td></tr>
@@ -843,7 +859,8 @@
       <tr><td>Zoom (optical / size)</td><td>Immersive optical zoom and flat window size live on the PLACE/VIEW sliders and grip+stick size chord — not on free stick ↕. Zoom range up to 6× where the cockpit exposes it</td></tr>
       <tr><td>Flat: window size</td><td><span class="key">Grip</span> + <span class="key">Stick ← →</span> — shrink / enlarge in place</td></tr>
       <tr><td>List navigation</td><td><span class="key">Stick ↕</span> with the menu open</td></tr>
-      <tr><td>Grab-scroll the vault</td><td>Hold <span class="key">Trigger</span> on the list and drag — release with speed to coast (see <a href="#club">The Lobby</a>)</td></tr>
+      <tr><td>Scroll through the Vault</td><td>Start dragging as you squeeze <span class="key">Trigger</span>. Release while moving to coast. You can also drag the scroll bar.</td></tr>
+      <tr><td>Choose multiple files</td><td>Press <a href="#check-many">SELECT</a> and check the files you want. The <a href="#preview-1049">1.0.49 preview</a> also supports a stationary hold.</td></tr>
       <tr><td>Prev / next title</td><td>Same-hand <span class="key">Grip</span> + <span class="key">Stick ↓ / ↑</span>; hold one mostly vertical direction steadily for 600 ms, then release grip and return the stick to neutral before another title change</td></tr>
       <tr><td>Drag the world (dome)</td><td>Hold <span class="key">Grip</span>, then pull that same hand's <span class="key">Trigger</span> and drag — grab-the-world</td></tr>
       <tr><td>Full reset</td><td><span class="key">Stick click</span> — Distance <code>D1.00</code>, Zoom <code>Z1.00</code>, height/slide/drag zeroed, content on gaze</td></tr>
@@ -922,13 +939,13 @@
   <h3>Search a large vault</h3>
   <p>Choose <span class="chip">FIND</span>, type with the controller-first keyboard, and apply the query. Search is case-insensitive, every word must appear somewhere in the displayed title, and the resulting rows keep the active sort order. Untitled Stash scenes are searchable by their filename fallback. Press Menu / Back—<span class="key">B</span> by default or <span class="key">Y</span> after the optional swap—to close the editor or clear an applied search before the normal folder-back action continues.</p>
   <h3>Grab the list</h3>
-  <p>The vault scrolls like a phone list. Grab it with <span class="key">Trigger</span> and drag — past a small threshold of travel the press becomes a scroll instead of a click, so aiming at a row and squeezing still just opens it. Release while moving and the list <strong>coasts</strong>, bleeding off speed like a flick on glass, with a hard stop at each end — no bounce. A press while it's coasting catches the list: it stops under your laser, and releasing never fires the row it happened to land on.</p>
+  <p>To open one video, point at its row and tap <span class="key">Trigger</span>. To scroll, squeeze and start dragging the list. Release while moving to let the list coast. A drag cancels the tap.</p>
   <p>When the vault overflows, a slim <strong>scroll bar</strong> rides the right edge — a dim neon thumb sized by how much of the list you're seeing. Point at it and drag for an absolute jump, or tap anywhere on the track and the thumb lands under your laser. Stick ↕ still works; it's just no longer the only way.</p>
   <p>One honest line while we're here: every list now reaches its final entries — earlier builds carried a capacity bug that hid the last two rows of any overflowing list. 0.3.14 fixed the math.</p>
-  <h3>Check many at once</h3>
-  <p>Press <span class="chip">SELECT</span> and every row grows a checkbox on its leading edge. Tap boxes to check rows — checking never opens a title, and the row's open target starts after the box, so the two can't collide. The chip becomes a live count. Rows are remembered by <em>which title they are</em>, not where they sit, so a list that re-sorts under you never re-targets your checks.</p>
-  <p><strong>One verdict per press.</strong> A mixed set gets made uniform, favoring on: if anything checked isn't a favorite yet, <span class="chip">★ FAV</span> favorites the lot; only a fully-favorited set flips off. Same law for <span class="chip">HIDE</span> and <span class="chip">COLOR</span> — after any press, everything checked agrees, and "select all, press twice" is always a clean clear. It's the same rule your photo app uses, on purpose.</p>
-  <p>Leaving <span class="chip">SELECT</span> clears the checks — an invisible checked row is never allowed to survive and surprise a later press.</p>
+  <h3 id="check-many">Select several files</h3>
+  <p>In <strong>1.0.48</strong>, press <span class="chip">SELECT</span> first. Choose the checkbox beside each file and watch the count change. Use <span class="chip">ALL</span> where available. Review the count before choosing a bulk action.</p>
+  <p>If some checked files are already favorites, pressing <span class="chip">★ FAV</span> marks the whole selection as favorites. Press it again to remove the mark from all of them. <span class="chip">HIDE</span> and <span class="chip">COLOR</span> use the same rule.</p>
+  <p>Leave <span class="chip">SELECT</span> to clear your checks. Trying the next build? See <a href="#preview-1049">tap to play and hold to select</a>.</p>
   <h3>The chips explain themselves</h3>
   <p>Rest the laser on any chip in the bottom rows and the footer describes what it does before you commit — <em>"HIDE · remove checked rows from the list — deletes nothing."</em> No more pressing to find out.</p>
   <h3>Posters on the rows</h3>
@@ -1000,7 +1017,7 @@
   <p>The transport. Timeline scrubber (drag-seek; storyboard tiles on local/SAF when available), <span class="chip">-30s</span> / <span class="chip">-5s</span> / <span class="chip">PLAY</span> / <span class="chip">+5s</span> / <span class="chip">+30s</span>, <span class="chip">■ STOP</span>, <span class="chip">◆ LOBBY</span> to return to the lobby, speed, volume, mute, <span class="chip">AUDIO</span> (track list + studio), <span class="chip">SUBS</span> / <span class="chip">LOAD SUBTITLE</span> / <span class="chip">MOVE SUBS</span>, <span class="chip">Eyes</span> (L·R ⇄ R·L), the preset AUTO/MANUAL toggle, passthrough, CHAPTER chips when marks exist, A·B·C·D loop marks (PRO), <span class="chip">PREV</span>/<span class="chip">NEXT</span>/<span class="chip">SHUF</span>, and the quick lens row (VR180 · VR360 · Flat · SBS · OU · AUTO). On a photo, the transport cluster becomes the slideshow controls — <span class="chip">START SLIDESHOW</span> on the PLAY chip, <span class="chip">PHOTO TIME</span> where Speed sits, and <span class="chip">TRANSITION</span> beside it (see <a href="#photos">Photos</a>).</p>
   <p><span class="chip">SBS</span> and <span class="chip">OU</span> are <strong>toggles</strong>: press the lit one and the title drops back to 2D — the lit cell even says so: <em>again = 2D</em>. Stereo always has a one-press exit, in SIMPLE and PRO alike.</p>
   <h3>AUDIO studio</h3>
-  <p>Tap <span class="chip">AUDIO</span> during ordinary playback. <strong>SIMPLE</strong> keeps Night soft, volume, mute, and the multi-track list (preferred language is remembered). Tap <span class="chip">PRO</span> inside the studio for Bass / Mid / Treble EQ, Dynamics (Off / Soft / Night / Punch), stereo width, and Reset FX. Effects fail closed if the Android audio chain cannot attach. ISO/SSIF prepared routes keep the shared AUDIO path disabled.</p>
+  <p id="movie-audio">Tap <span class="chip">AUDIO</span> during movie playback. SIMPLE offers volume, mute, Night soft and track selection. Open PRO for bass, midrange, treble, dynamics, stereo width and Reset FX. Since <strong>1.0.47</strong>, the player processes these effects internally to reduce interruptions during seeks, loops and title changes. Prepared ISO and SSIF playback still disables this shared AUDIO panel.</p>
 
   <h3>PLACE / EYES</h3>
   <p>Where the scene sits and how your eyes meet it. Sliders for <strong>scene height</strong>, <strong>move scene</strong> (left/right), <strong>distance</strong> (about 0.22–8.0 for cinema seats), <strong>zoom</strong> (up to 6× where exposed), <strong>depth position</strong> (stereo convergence), <strong>eye height align</strong>, <strong>scene tilt</strong>, <strong>scene roll</strong>, and <strong>screen curve</strong> (flat titles only — 0 to ~100° of cylindrical wrap, saved per title). Plus flip left/right, flip up/down, <span class="chip">Reset place + eyes</span>, and the full manual lens row — see <a href="#lenses">Lenses</a>.</p>
@@ -1020,7 +1037,7 @@
     <li><strong>Display refresh</strong> — cadence-aware AFR, plus optional <strong>MAX</strong> = highest advertised headset rate (about 120 Hz on Quest 3 when available; Galaxy still floors below 72 Hz).</li>
     <li><strong>Controller map</strong> — face B/Y swap, seek-stick invert, stick-distance direction; a short summary of the live binding.</li>
     <li><strong>Button glow</strong> — LOW / MED / HIGH for cockpit chrome intensity.</li>
-    <li><strong>Clear HTTP cache</strong> — empties the progressive HTTPS disk cache (512 MB LRU) used by browser/direct progressive paths.</li>
+    <li><strong>Clear HTTP cache</strong> removes cached data from eligible progressive streams. Private browser sessions use a separate path. Your saved downloads are unaffected.</li>
     <li><strong>CHLOEVIBES / HAPTIC CONTROL PANEL</strong> — Bluetooth toys and The Handy connection-key path.</li>
   </ul>
 
@@ -1171,7 +1188,7 @@
 <section id="vibes">
   <p class="kicker">05C · optional accessory · music vibes</p>
   <h2>Music vibes (ChloeVibes) <span class="ver">1.0.39 – 1.0.42</span></h2>
-  <p class="lede">A connected Bluetooth toy can follow the music you play in Finally, not just a video's <code>.funscript</code> — with an input preamp, dynamic EXPAND headroom, a dB THRESHOLD trigger, full ADSR envelope, and a quick-strip VIBE dial.</p>
+  <p class="lede">A connected Bluetooth toy can follow your music or a video’s <code>.funscript</code> — with an input preamp, dynamic EXPAND headroom, a dB THRESHOLD trigger, full ADSR envelope, and a quick-strip VIBE dial.</p>
 
   <h3>Connect a toy</h3>
   <ol class="steps">
@@ -1193,11 +1210,15 @@
     <li><span class="chip">STOP TOY</span> sits on the bottom rail of every MUSIC rack, with a <span class="chip">TOY</span> / <span class="chip">STOP</span> chip on every cockpit page and <span class="chip">TOY STOP</span> in the Lobby while a toy is live. One press sets the motors to zero and disarms. It is always one press.</li>
     <li>One owner at a time: music vibes or a video's <code>.funscript</code>, never both. Switching <strong>SOURCE: MUSIC</strong> / <strong>SOURCE: SCRIPT</strong> stops the toy.</li>
   </ul>
+  <div class="note warn"><p><strong>To stop and disarm, press <span class="chip">STOP TOY</span>.</strong> On 1.0.48, output can continue at 100% THRESHOLD with Auto-Sense active in Sound mode, or while a previous hit fades. Use the stop control whenever you want output to end. Turning VIBES off leaves the device armed.</p></div>
+  <p id="ble-return"><strong>Switching apps in 1.0.48.</strong> When Finally goes into the background, it releases an active or connecting Lovense Bluetooth device. When you return, tap the remembered device to reconnect. This change applies to Bluetooth. The Handy uses a separate Wi-Fi connection.</p>
 
   <div class="draft">
-    <p class="draft-label">THRESHOLD trigger · EXPAND headroom · Full ADSR (1.0.40 – 1.0.42)</p>
-    <h3>How a hit fires: the THRESHOLD line</h3>
-    <p>The music (after the <a href="#music">music EQ</a> and <strong>INPUT SIGNAL VOLUME</strong> preamp) is measured in dB against a <strong>THRESHOLD</strong> line: <em>at or over the line = a hit · lower = more</em>. On loud, heavily limited masters, turn <strong>INPUT SIGNAL VOLUME</strong> down to pull the song off the ceiling, or raise <strong>EXPAND</strong> (1.0.42, TEMPO off) to spread the top few dB across the graph so kicks stand clear of the bed. Pull the trigger during playback to adjust the <strong>VIBE</strong> master dial right on the quick strip.</p>
+    <p class="draft-label">MUSIC › VIBES · 1.0.48</p>
+    <h3 id="music-drive">Choose what drives a hit</h3>
+    <p><span class="chip">DRIVE: SOUND</span> is the default. Watch the four-second graph. A hit begins when the signal crosses the THRESHOLD line. Lower the line for more hits. Raise it to pick out stronger peaks. <strong>BEAT OFF</strong> means the beat detector is idle while Sound mode follows the audio.</p>
+    <p><span class="chip">DRIVE: TEMPO</span> follows the beat detector. Use <span class="chip">TAP TEMPO</span> to set the pulse yourself. THRESHOLD acts as a silence gate in this mode. Use RHYTHM to add offbeat accents.</p>
+    <p>On loud recordings, automatic headroom gives peaks room to move. Adjust <strong>INPUT SIGNAL VOLUME</strong> to trim the incoming signal. In Sound mode, raise <strong>EXPAND</strong> if the kicks still blend into the bass. During playback, open the quick strip and adjust <strong>VIBE</strong> for overall strength.</p>
     <div class="tbl-wrap"><table>
       <thead><tr><th scope="col">TRIGGER (PRO)</th><th scope="col">What the toy does on a hit</th></tr></thead>
       <tbody>
@@ -1208,12 +1229,12 @@
     </table></div>
     <ul>
       <li><span class="chip">LOCKOUT · ON</span> (default, BINARY and HYBRID): <em>no new hit until it fully fades</em>, so a busy bass line can't stack hits. <span class="chip">LOCKOUT · OFF</span>: <em>every crossing re-fires</em>.</li>
-      <li>Since 1.0.42, every hit with TEMPO off gets the full <strong>ATTACK / DECAY / SUSTAIN / RELEASE</strong> envelope (SUSTAIN holds while the music stays over the line).</li>
-      <li><span class="chip">TEMPO · OFF</span> is the default: <em>the THRESHOLD line fires the toy</em>. <span class="chip">TEMPO · ON</span> uses ChloeVibes' beat detector with prediction and <span class="chip">TAP TEMPO</span>, and shows the RHYTHM row and CLIMAX.</li>
+      <li>Sound mode shapes each hit with ATTACK, DECAY, SUSTAIN and RELEASE. Sustain holds while the signal stays above the line.</li>
+      <li>Earlier versions label the two choices <strong>TEMPO OFF</strong> for Sound mode and <strong>TEMPO ON</strong> for Tempo mode.</li>
     </ul>
     <figure class="screen gold">
       <img src="assets/screens/vibes-threshold-engine.jpg" alt="MUSIC VIBES rack in PRO: the THRESHOLD section with the meter and line, TRIGGER set to HYBRID and LOCKOUT ON" width="1280" height="1000" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('pending')">
-      <figcaption>MUSIC › VIBES · THRESHOLD · HYBRID · LOCKOUT ON · TEMPO OFF</figcaption>
+      <figcaption>Earlier VIBES layout · TEMPO OFF is labeled DRIVE: SOUND in 1.0.48.</figcaption>
     </figure>
   </div>
 
@@ -1221,13 +1242,13 @@
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">Control</th><th scope="col">Range</th><th scope="col">What it does</th></tr></thead>
     <tbody>
-      <tr><td><strong>INPUT SIGNAL VOLUME</strong></td><td>0–10, default 1.90</td><td>Hit strength. It is not the music volume</td></tr>
+      <tr><td><strong>INPUT SIGNAL VOLUME</strong></td><td>0–10, default 1.90</td><td>Adjusts the signal reaching the detector. Music playback volume stays the same.</td></tr>
       <tr><td><strong>CEILING</strong> · <span class="chip">50%</span> <span class="chip">75%</span> <span class="chip">100%</span></td><td>0–100%, default 100%</td><td>The most the vibes engine will ask for</td></tr>
       <tr><td><strong>TOY LIMIT</strong></td><td>read-only</td><td>Follows TOY STRENGTH from setup. Never raised here</td></tr>
       <tr><td>Presets</td><td><span class="chip">INIT</span> <span class="chip">DRUMS</span> <span class="chip">MUSICAL</span> <span class="chip">BASS</span> <span class="chip">FX</span></td><td>Default Bass Drum. 1.0.39 adds Snap Punch, Swell Rise, Long Wave, Tease Tail and Breath, each with its own attack and release</td></tr>
       <tr><td><strong>ENVELOPE</strong></td><td>ATTACK / DECAY / RELEASE 0.5 ms–5 s · SUSTAIN 0–100%</td><td>Drag the plot's handles, or use the PRO sliders. PRO adds A / D / R CURVE (below 1 snaps in, above 1 eases in). <span class="chip">FIT VIEW</span> rescales the plot</td></tr>
       <tr><td><span class="chip">FIND BOOM</span></td><td>while vibes run</td><td>Listens and auto-tunes the band, gate and decay; <span class="chip">KEEP</span> or <span class="chip">REVERT</span></td></tr>
-      <tr><td>RHYTHM: <strong>8TH NOTES</strong> · <strong>SYNCOPATION</strong></td><td>0–100%, default 0</td><td>Offbeat bumps and displaced accents (active when TEMPO is on). 0 leaves the feel unchanged</td></tr>
+      <tr><td>RHYTHM: <strong>8TH NOTES</strong> · <strong>SYNCOPATION</strong></td><td>0–100%, default 0</td><td>Offbeat bumps and displaced accents (active in DRIVE: TEMPO). 0 leaves the feel unchanged</td></tr>
       <tr><td><span class="chip">AUTO</span> (on NOW)</td><td>off / on</td><td>Shapes the toy to the song map's builds and drops, always inside CEILING. Never arms or stops the toy</td></tr>
     </tbody>
   </table></div>
@@ -1328,7 +1349,7 @@
   <p>Since 1.0.39, legacy AVI video (MPEG-4 Part 2, MPEG-2, H.263) counts as SDR, so 2D → 3D works on those files too.</p>
 
   <h3>The 3D STUDIO <span class="ver">1.0.39</span></h3>
-  <p><span class="chip">3D STUDIO ▸</span> opens <em>2D → 3D STUDIO · AMOUNT · POP-OUT · MODEL</em>. Changes apply live and are saved for the whole app. <span class="chip">DONE</span> or <span class="key">B</span> returns to the picture page.</p>
+  <p><span class="chip">3D STUDIO ▸</span> opens <em>2D → 3D STUDIO · AMOUNT · POP-OUT · MODEL</em>. With 2D → 3D enabled, changes appear immediately. When it is off, the studio saves your settings for the next time you enable it. Since 1.0.47 the status shows which applies. <span class="chip">DONE</span> or <span class="key">B</span> returns to the picture page.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead>
     <tbody>
@@ -1521,7 +1542,7 @@
   <p>The network reservoir pipelines bounded read-ahead, coalesces short server reads, cancels in-flight work on close, and handles far seeks without unbounded hot memory. Its deterministic jitter gate consumes one second at 150 Mbps and then performs a far seek inside the configured caps. That proves the buffer logic, not that a particular Wi-Fi link or spinning disk can sustain 150 Mbps.</p>
   <h3>When the stream stalls</h3>
   <p>NAS playback narrates itself. While a network title loads, the vault shows a <strong>real buffering percentage</strong> — the actual readahead fill, not a spinner. If the stream stalls mid-play, the quick strip raises itself with a <strong>REBUFFERING</strong> banner that reports buffer seconds · fill % · MB/s · network class (no silent black dome), then hides again once the flow recovers. In Stats HUD, compare sustained live MB/s against content bitrate: a negative margin predicts repeated buffering even when a short speed test looks fast.</p>
-  <p><strong>Progressive HTTPS cache:</strong> browser/direct progressive HTTPS paths use a 512 MB on-device LRU disk cache. Clear it from GLOBAL SETTINGS → <strong>Clear HTTP cache</strong> if a stuck partial download is poisoning retries.</p>
+  <p><strong>Stuck stream?</strong> Try GLOBAL SETTINGS → <span class="chip">Clear HTTP cache</span> for an eligible progressive stream. The 512 MB cache is separate from offline downloads and private browser playback.</p>
   <p>If a video can't play at all, the reason lands on the vault panel as a bold amber alert band, in plain language: corrupt file, unsupported codec, no permission, file missing, or <em>"NAS stopped responding."</em> A server that's connected but frozen is declared dead in about 20 seconds — no eternal hourglass. A network that drops out entirely gets a ~45-second self-heal window: Finally keeps reconnecting, and if the network comes back in that window, playback resumes by itself.</p>
 
   <h3>FTP, WebDAV, Plex, Stash, DLNA, XBVR &amp; direct links</h3>
@@ -1727,10 +1748,13 @@
     <li><strong>Carried values persist normally.</strong> Values carried onto a title save into its per-title settings exactly like live adjustments do, so the next direct open of that title remembers them.</li>
   </ul>
   <h3>A–B loops, and then some</h3>
-  <p>Set <span class="chip">A</span>, then <span class="chip">B</span> — hard loop. Add <span class="chip">C</span> and <span class="chip">D</span> — <strong>cascade</strong>: A→B jumps to C, C→D jumps back to A, forever. Since <strong>1.0.46</strong>, loop wraps always land <strong>frame-exact</strong> on <span class="chip">A</span> and <span class="chip">C</span> even when <em>Seek landing</em> is FAST (never snapping seconds early to a prior keyframe), wrap timing scales across 0.25&times;–3&times; speed, contiguous or overlapping C–D pairs hand off cleanly without extra decoder flushes, and setting <span class="chip">B</span> or <span class="chip">D</span> at the very end of a clip wraps without advancing the folder/playlist or clearing resume checkpoints. Marks are remembered per title (content hash, then path, then library identity), survive title changes and a Lobby visit, and <span class="chip">Clear</span> forgets only the current title. A Watch Together follower cannot set or trigger local loop marks.</p>
+  <p>Set <span class="chip">A</span> at the beginning of a passage and <span class="chip">B</span> at its end. To alternate between two passages, add <span class="chip">C</span> and <span class="chip">D</span>. Playback jumps from B to C, then from D to A.</p>
+  <p><strong>To leave a loop in 1.0.47 or later,</strong> scrub well past the end of the last marked passage. A small overshoot can still wrap. For a single A–B loop, allow more than 1.5 seconds at normal speed or more than 3 seconds at 2×. If the mark is at the end of the movie, clear the loop instead.</p>
   <p>Loop chips are a PRO tool — they live on the PRO cockpit and the PRO quick strip. If you don't see them, tap <span class="chip">PRO</span> in the tab row (see <a href="#cockpit">The Cockpit</a>).</p>
-  <h3>Seeking &amp; chapters (1.0.43 – 1.0.46 upgrade)</h3>
-  <p>Seeks land <strong>FAST</strong> by default: on the nearest keyframe, so the picture is there the instant you let go — an exact seek into a long 8K GOP silently decodes seconds of video before showing you anything. In <strong>1.0.43 – 1.0.46</strong>, continuous laser scrubbing across sparse-GOP encodes (4–10 s keyframe intervals) deduplicates redundant seeks to the same sync frame instead of flushing the decoder every tick, captured slider drags (<code>Scrub</code>, <code>Speed</code>, <code>Volume</code>, <code>Vibe</code>) stay locked even if your laser drifts off the bar, and warm progressive byte reservoirs stay alive across seeks, A–B wraps, and Matroska <code>Cues</code> / MP4 <code>moov</code> tail probes on <strong>all seven network protocols</strong> (SMB, WebDAV, FTP, DLNA, Plex, Stash, and Jellyfin/Emby) — retaining short clips whole in cache and keeping up to 32 MiB on disk behind the playhead on multi-GiB streams for instant backward scrubs. User seeks resume after just <strong>0.5 s</strong> of real 1&times; media duration (0.15 s on local/USB-C SSDs, avoiding high-speed start stalls at 2&times;–3&times;), Matroska <code>Cues</code> strip mid-GOP subtitle entries so FAST seeks never stall on 8K HEVC pre-roll, and USB-C FAT32/exFAT drives stream through a direct 512 KiB buffered reader. Need frame-perfect scrub landings? Flip the lobby setting: <span class="chip">CFG</span> → <em>Seek landing</em> → EXACT.</p>
+  <h3>Seeking and chapters</h3>
+  <p><strong>FAST</strong> starts from a nearby keyframe. On long gaps between keyframes, the first picture you see can differ from the time you selected. In 1.0.47, forward skips and chapter jumps near the end of a film avoid falling back to the same earlier keyframe. Some videos also refine a large timing difference after you release the slider.</p>
+  <p>For precise landings, choose <span class="chip">CFG</span> → <em>Seek landing</em> → <span class="chip">EXACT</span>. It can take longer to decode the requested frame. Loop returns to A and C already request exact landing, even in FAST mode.</p>
+  <p>Keep the trigger down to drag a slider even if the pointer drifts away. Cached thumbnails can appear while you scrub. For uncached frames, let go to allow the preview to update. Network sources can reuse recent data across seeks, including up to 32 MiB behind the playhead on disk.</p>
   <p>Pausing inside an A–B loop also holds your exact paused position across resume (1.0.42–1.0.43), and brief catch-up buffers after a jump get several seconds of grace before the REBUFFERING strip appears.</p>
   <h3>Speed</h3>
   <p>0.25× to 3×, pitch-corrected, from the PLAY page or the quick strip.</p>
@@ -1745,7 +1769,7 @@
   <div class="tbl-wrap"><table>
     <thead><tr><th scope="col">Capability</th><th scope="col">Meta Quest</th><th scope="col">Samsung Galaxy XR</th></tr></thead>
     <tbody>
-      <tr><td>Current manual identity</td><td><code>1.0.46</code>, version code 138</td><td><code>1.0.46</code>, version code 10138</td></tr>
+      <tr><td>Current manual identity</td><td><code>1.0.48</code>, version code 140</td><td><code>1.0.48</code>, version code 10140</td></tr>
       <tr><td>Distribution</td><td>Meta Horizon Store is the public path; store rollout can lag this page, so the in-headset version remains the authority</td><td>Google Play is the Galaxy XR path; store rollout can lag this page, so the in-headset version remains the authority</td></tr>
       <tr><td>Launch</td><td>Straight into the Lobby (when your vault has titles)</td><td>Library first — tap <span class="chip">ENTER THE LOBBY</span></td></tr>
       <tr><td>Passthrough</td><td>Meta passthrough layer</td><td>System blend-through — same controls, same keying</td></tr>
@@ -1909,7 +1933,7 @@
   </figure>
 
   <h3>Music vibes: pause/resume, LINK &amp; lobby stop <span class="ver">1.0.40 – 1.0.43</span></h3>
-  <p>The toy fires when the music crosses its THRESHOLD line, with DYNAMIC / BINARY / HYBRID hits, LOCKOUT, full ADSR, preamp + EXPAND headroom, and a TEMPO switch that is off by default (see <a href="#vibes">Music vibes</a>). Additional safeguards:</p>
+  <p>In <a href="#music-drive">DRIVE: SOUND</a> the audio level triggers hits. In DRIVE: TEMPO the beat detector sets the timing. Use <span class="chip">STOP TOY</span> to stop and disarm. See <a href="#vibes">Music vibes</a> for the controls and limits.</p>
   <ul>
     <li><strong>PLAY resumes the toy; LINK and focus loss quiet it.</strong> Pausing music (directly, via video <strong>LINK</strong>, or on system audio-focus loss) quiets the toy immediately while keeping it armed. Pressing PLAY puts the toy back on the music only if the same toy is still connected and armed and no safety stop, disconnect, or source switch occurred in between.</li>
     <li><strong>Leaving video stops music by default (1.0.42).</strong> Returning to the Lobby stops the music and toy together unless you turn off <span class="chip">CFG</span> → APP → <em>Stop music on LOBBY</em>.</li>
@@ -1939,7 +1963,7 @@
   <h2>Testing &amp; technical specifications</h2>
   <p class="lede">Optional measured receipts, real parameters, and explicit limits—the sheet packed with a serious lens or microphone. For ordinary help, jump to <a href="#fixit">Fix it</a> or <a href="#diagnostics">Bug reports</a>.</p>
   <div class="note"><p><strong>Evidence language.</strong> <em>Device</em> means the named physical headset executed the path. <em>Device + observer</em> adds a human inspection of that exact run. <em>Host</em> means deterministic workstation/JVM/native coverage. One fixture proves that fixture and path; it does not silently become universal codec, NAS, disc, thermal, or comfort support.</p></div>
-  <div class="note warn"><p><strong>Check your installed version.</strong> Current manual reference is <strong>1.0.46 (Quest c138 / Galaxy XR c10138)</strong>; stores may roll out versions at different times. Historical measurements below name the exact build and headset tested and are not relabeled as blanket guarantees.</p></div>
+  <div class="note warn"><p><strong>Check your installed version.</strong> This manual covers <strong>1.0.48 (Quest c140 / Galaxy XR c10140)</strong>. Store rollouts can differ. Each measurement below belongs to the named build and headset.</p></div>
   <div class="note"><p><strong>Measurement-card notation.</strong> The benchmark cards identify the test article, operating condition, measured characteristic, and reference gate. Solid traces are recorded samples or run points; dashed lines are reference gates or limits. A line joining discrete points preserves test order only—it is not an interpolated performance claim. Workstation capacity is test-cell context; headset plots remain headset measurements.</p></div>
 
   <h3>Recorded lab</h3>

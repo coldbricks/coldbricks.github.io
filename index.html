@@ -35,7 +35,7 @@
       "@type": "SoftwareApplication",
       "name": "Finally VR Video Player",
       "applicationCategory": "MultimediaApplication",
-      "softwareVersion": "1.0.46",
+      "softwareVersion": "1.0.48",
       "alternateName": ["Finally", "Finally VR"],
       "operatingSystem": "Meta Quest 3, Meta Quest 3S, Meta Quest Pro, Meta Quest 2, Samsung Galaxy XR (Android XR)",
       "applicationSubCategory": "VR video player",
@@ -140,7 +140,7 @@
   <div class="stage-shade" aria-hidden="true"></div>
   <div class="stage-inner">
     <div class="stage-copy">
-      <span class="eyebrow"><span class="led" aria-hidden="true"></span>v1.0.46 · Meta Quest &amp; Samsung Galaxy XR · Free</span>
+      <span class="eyebrow"><span class="led" aria-hidden="true"></span>v1.0.48 · Meta Quest &amp; Samsung Galaxy XR · Free</span>
       <h1><span class="wm-big">Finally</span><span class="sr-only"> VR Video Player for Meta Quest &amp; Samsung Galaxy XR</span></h1>
       <p class="verdict">You already have the files.<br><em>This is the player.</em></p>
       <p class="lede"><strong>Free. We collect nothing.</strong> Local storage, USB-C SSDs, NAS/SMB, and zero-config DLNA. VR180, 360, fisheye, 3D video &amp; photos, built-in Music + Club Lights, and on-device 2D → 3D AI. Decoder ceiling up to 8K. No account, no ads, no telemetry.</p>
@@ -288,8 +288,8 @@
         </article>
         <article class="feat">
           <div class="kicker">ChloeVibes</div>
-          <h3>dB Threshold + ADSR haptics</h3>
-          <p>Drive Lovense BLE toys or The Handy from `.funscript` files or live music with an input preamp, dynamic `EXPAND` headroom, full ADSR, and a quick-strip `VIBE` dial.</p>
+          <h3>Sound or tempo haptics</h3>
+          <p>Follow the music’s level or its beat. Adjust the threshold and envelope in MUSIC › VIBES. <a href="/finally/manual/#vibes">See both drive modes and STOP TOY</a>.</p>
         </article>
         <article class="feat">
           <div class="kicker">Clarity &amp; AI</div>
@@ -304,7 +304,7 @@
         </figure>
         <figure class="view pink">
           <div class="view-screen"><img src="/finally/manual/assets/screens/vibes-threshold-engine.jpg" alt="Finally MUSIC VIBES dB threshold graph with HYBRID trigger and full ADSR envelope" width="1280" height="1000" loading="lazy" decoding="async"></div>
-          <figcaption>MUSIC › VIBES · preamp, EXPAND &amp; dB threshold engine<span class="meta">Vibes</span></figcaption>
+          <figcaption>MUSIC › VIBES · threshold graph · earlier layout<span class="meta">Vibes</span></figcaption>
         </figure>
       </div>
     </section>
@@ -335,7 +335,7 @@
         <li><strong>Zero-config DLNA / UPnP (1.0.43)</strong> — auto-discovers Windows 11 Media Streaming, Universal Media Server, MiniDLNA, and Jellyfin on Wi‑Fi and streams 50 GB+ raw VR titles via Direct Play out of the box.</li>
         <li><strong>Jellyfin &amp; Emby Direct Play (1.0.44)</strong> — connect directly to Jellyfin or Emby libraries over HTTPS or trusted LAN with range seeking, automatic VR projection detection, and zero transcoding lock-in.</li>
         <li><strong>Shared-folder playback &amp; multi-select playlists (1.0.45)</strong> — press PLAY ALL or Shuffle folder in DLNA, WebDAV, or Stash, step Next and Previous continuously across paginated shared folders, and multi-select files or whole folders into Saved Playlists in both VR and 2D panels.</li>
-        <li><strong>Shared seek reservoirs &amp; sparse-GOP scrubbing (1.0.46)</strong> — WebDAV, DLNA, Jellyfin/Emby, Plex, Stash, and FTP now keep warm byte reservoirs across seeks and A–B wraps just like SMB (retaining short clips and up to 32 MiB on disk behind the playhead), sparse-keyframe scrubs skip redundant decoder flushes, and A–B / C–D loops always land frame-exact across 0.25×–3× speed.</li>
+        <li><strong>Seeking and loops (1.0.46–1.0.47)</strong> — Keep recent video data available across network seeks. Scrub past the end of a loop to continue the film. <a href="/finally/manual/#loops">See seeking and loop controls</a>.</li>
         <li><strong>WebDAV, Plex Direct Play, Stash, XBVR &amp; FTP</strong> — connect your own servers directly; credentials stay encrypted on your headset.</li>
         <li><strong>Watch Together</strong> — synchronize two headsets on a private LAN with mutual TLS 1.3 and short-code verification, zero cloud relay.</li>
       </ul>
@@ -373,7 +373,7 @@
           <thead>
             <tr>
               <th>System</th>
-              <th class="us">Finally 1.0.46</th>
+              <th class="us">Finally 1.0.48</th>
             </tr>
           </thead>
           <tbody>
@@ -422,8 +422,8 @@
         </article>
         <article class="feat">
           <div class="kicker">Manual</div>
-          <h3><a href="/finally/manual/">Complete 1.0.46 Field Manual</a></h3>
-          <p>Every control, Music/Lights/Vibes studio reference, live 318-skin previewer, and Theory of Operation.</p>
+          <h3><a href="/finally/manual/">1.0.48 Field Manual</a></h3>
+          <p>Find controller shortcuts, Audio Studio, music drive modes and a <a href="/finally/manual/#preview-1049">separate preview of the 1.0.49 candidate</a>.</p>
         </article>
       </div>
     </section>
