@@ -225,6 +225,8 @@ html.menu-open .get-dock { display: none; }
     0 40px 110px rgba(0, 0, 0, 0.62),
     0 0 90px rgba(255, 72, 173, 0.1);
 }
+/* Confine the capture to the first row above the price and privacy band. */
+.stage-shot, .stage-shade { grid-area: 1 / 1 / 2 / 2; }
 .stage-shot {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 0% 46%;
@@ -235,7 +237,7 @@ html.menu-open .get-dock { display: none; }
 .stage-shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(8, 4, 12, 0.1) 0%, rgba(8, 4, 12, 0.03) 40%, rgba(8, 4, 12, 0.55) 55%, rgba(8, 4, 12, 0.88) 66%, rgba(8, 4, 12, 0.97) 100%),
+    linear-gradient(90deg, transparent 36%, rgba(8, 4, 12, 0.48) 50%, rgba(8, 4, 12, 0.94) 61%, #08040C 100%),
     linear-gradient(180deg, rgba(8, 4, 12, 0.22) 0%, rgba(8, 4, 12, 0) 28%, rgba(8, 4, 12, 0.18) 66%, rgba(8, 4, 12, 0.9) 100%);
 }
 .stage-inner {
@@ -243,11 +245,11 @@ html.menu-open .get-dock { display: none; }
   display: grid; grid-template-rows: minmax(0, 1fr) auto;
 }
 .stage-copy {
-  grid-row: 1; justify-self: end; align-self: center;
+  position: relative; grid-row: 1; justify-self: end; align-self: center;
   width: min(100%, 31rem);
   padding: 2.2rem 2.6rem 1.4rem 1.2rem;
 }
-.stage .eyebrow { margin-bottom: 1rem; color: var(--teal-pale); text-shadow: 0 0 18px rgba(46, 230, 197, 0.35); }
+.stage .eyebrow { letter-spacing: 0.18em; text-wrap: balance; margin-bottom: 1rem; color: var(--teal-pale); text-shadow: 0 0 18px rgba(46, 230, 197, 0.35); }
 .stage h1 .wm-big { text-transform: uppercase; }
 .stage h1 {
   margin: 0; font-size: clamp(2.7rem, 5vw, 4.3rem); font-weight: 700; line-height: 1;
@@ -269,7 +271,9 @@ html.menu-open .get-dock { display: none; }
 .verdict em { color: var(--pink-soft); font-style: normal; }
 .stage .lede { color: #E9DDEA; max-width: 44ch; font-size: 1.02rem; margin: 0.9rem 0 0; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6); }
 .stage .hero-actions { margin-top: 1.3rem; }
-.stage .status { margin-top: 1.1rem; }
+.stage .hero-actions .ghost-cta { padding-inline: 1rem; letter-spacing: 0.045em; }
+.stage .status { margin-top: 1.1rem; color: #B39AAA; letter-spacing: 0.08em; }
+.stage .status-row:first-child > * + *::before { content: none; }
 .store-cta.loud {
   background: var(--teal); color: var(--ink-deep); font-weight: 750;
   padding: 0.82rem 1.6rem; font-size: 1.02rem; letter-spacing: 0.08em;
@@ -322,6 +326,15 @@ html.menu-open .get-dock { display: none; }
 .proof > a:hover { text-decoration: none; }
 .proof > a:hover .view, .proof > a:focus-visible .view { border-color: rgba(255, 255, 255, 0.16); transform: translateY(-2px); }
 .proof > a:focus-visible { outline-offset: 4px; }
+
+/* Full-resolution headset captures use the same frame as the filmstrip. */
+.captures > a { display: block; border-radius: var(--r-card); }
+.captures > a:first-child { grid-column: 1 / -1; }
+.captures > a:hover, .captures > a:focus-visible { text-decoration: none; }
+.captures > a:is(:hover, :focus-visible) .view { border-color: rgba(var(--va), 0.65); }
+.captures .view-screen::after { content: none; }
+.captures .view figcaption, .proof .view figcaption { color: var(--mut); flex-wrap: wrap; }
+.captures .view figcaption .meta, .proof .view figcaption .meta { flex: none; margin-left: auto; padding-left: 0; }
 
 /* Mobile store dock */
 .get-dock {
@@ -766,10 +779,10 @@ footer.site a:hover { color: var(--pink-soft); }
   }
   .stage-shade {
     inset: auto 0 auto 0; top: 0; height: 56.25vw; max-height: 100%;
-    background: linear-gradient(180deg, rgba(8, 4, 12, 0.15) 0%, rgba(8, 4, 12, 0) 55%, rgba(8, 4, 12, 0.96) 100%);
+    background: linear-gradient(180deg, transparent 70%, #05030A 100%);
   }
   .stage-inner { display: block; min-height: 0; }
-  .stage-copy { width: 100%; max-width: 40rem; padding: 0 1.6rem 1.4rem; margin-top: -3rem; position: relative; }
+  .stage-copy { width: 100%; max-width: 40rem; padding: 0 1.6rem 1.4rem; margin-top: -1rem; }
   .pact-card { padding: 1rem 1.4rem 1.1rem; grid-template-columns: 1fr; row-gap: 0.3rem; }
   .mega { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .shot-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -825,8 +838,8 @@ footer.site a:hover { color: var(--pink-soft); }
   }
   .topbar:not(.has-menu) nav::-webkit-scrollbar { display: none; }
 
-  .stage-copy { padding: 0 1.15rem 1.25rem; margin-top: -2.4rem; }
-  .stage .eyebrow { letter-spacing: 0.2em; font-size: 0.7rem; margin-bottom: 0.8rem; }
+  .stage-copy { padding: 0 1.15rem 1.25rem; margin-top: 0; }
+  .stage .eyebrow { letter-spacing: 0.11em; font-size: 0.7rem; margin-bottom: 0.8rem; }
   .stage h1 { font-size: clamp(2.3rem, 11vw, 3.1rem); letter-spacing: 0.22em; }
   .verdict { margin-top: 0.8rem; }
   .stage .lede { font-size: 0.98rem; margin-top: 0.7rem; }
@@ -935,13 +948,6 @@ footer.site a:hover { color: var(--pink-soft); }
   .tbl-wrap td .sub { font-size: 0.82em; }
   .tbl-wrap td.us::before { color: var(--teal); }
   .tbl-hint { display: none; }
-}
-
-/* Small phones: crop the stage photo to the transport panel */
-@media (max-width: 600px) {
-  .stage-shot { aspect-ratio: 4 / 3; object-position: 36% 50%; }
-  .stage-shade { height: 75vw; }
-  .stage-copy { margin-top: -2.6rem; }
 }
 
 /* Very small phones */
